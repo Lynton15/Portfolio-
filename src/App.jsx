@@ -1,525 +1,373 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./App.css";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const navigation = [
-  { id: "about", label: "About", x: "27%", y: "25%" },
-  { id: "projects", label: "Projects", x: "73%", y: "25%" },
-  { id: "blog", label: "Blog", x: "14%", y: "51%" },
-  { id: "experience", label: "Experience", x: "86%", y: "51%" },
-  { id: "skills", label: "Skills", x: "28%", y: "78%" },
-  { id: "contact", label: "Contact", x: "72%", y: "78%" },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "blog", label: "Blogs" },
+  { id: "skating", label: "Skating" },
 ];
 
 const projects = [
   {
-    name: "Pocket Pilot AI",
+    title: "Pocket Pilot AI",
     category: "Personal finance",
-    description:
-      "A finance-tracking application built around transaction records, summaries, and a clear dashboard.",
+    description: "A finance-tracking application for transaction records, summaries, and a clear dashboard.",
     technologies: ["React", "Flask", "SQLite"],
-    artwork: "pocket",
   },
   {
-    name: "Memories+",
+    title: "Memories+",
     category: "Personal website",
-    description:
-      "A cinematic, memory-led website concept with a quiet, intimate visual direction.",
+    description: "A memory-led website concept with an intimate, cinematic visual direction.",
     technologies: ["React", "CSS"],
-    artwork: "memories",
   },
   {
-    name: "CCTV System",
+    title: "CCTV System",
     category: "Home monitoring",
-    description:
-      "An evolving monitoring setup exploring motion detection, camera streams, and useful alerts.",
+    description: "An evolving monitoring setup exploring camera streams, motion detection, and alerts.",
     technologies: ["Linux", "Python"],
-    artwork: "cctv",
   },
 ];
 
 const articles = [
   {
-    date: "Publication date to add",
+    date: "Publication date",
     title: "Learning by building",
-    introduction:
-      "A practical note on turning a new idea into a small, working project.",
-    paragraphs: [
-      "A project becomes easier to approach when the first goal is small and concrete. Decide what the simplest useful version should do, then give that version a clear beginning and end.",
-      "Build one piece at a time. Make it work, try it with a few realistic examples, and notice what is confusing or missing. A small working result is easier to learn from than a large plan that has not been tested.",
-      "Keep a short record of the decisions and questions that come up. That makes the next change more deliberate, and gives the project a useful trail of how it developed.",
-    ],
+    description: "Turning a new idea into a small, concrete, working project.",
   },
   {
-    date: "Publication date to add",
+    date: "Publication date",
     title: "Working with APIs",
-    introduction:
-      "Notes on making data-driven interfaces understandable and dependable.",
-    paragraphs: [
-      "An interface that depends on a request has more than one state. It may be waiting, it may have useful data, or it may need to explain that something went wrong. Making those states visible helps the whole experience feel considered.",
-      "Start with the shape of the data and the task it needs to support. Keep the display focused, provide a useful empty state, and make errors clear enough that someone knows what they can do next.",
-      "Treat the request and the presentation as separate concerns where practical. That makes it easier to change how data is fetched without losing sight of what the person using the page needs.",
-    ],
+    description: "Notes on making data-driven interfaces understandable and dependable.",
   },
   {
-    date: "Publication date to add",
-    title: "A small server, a big learning curve",
-    introduction:
-      "A short editorial note about learning systems one useful layer at a time.",
-    paragraphs: [
-      "A server project can introduce many ideas at once: the machine, the network, the service, and the way to observe whether it is working. Choosing one purpose for the system keeps those layers easier to understand.",
-      "Work through the setup in small steps and write down what each step changes. When something behaves differently than expected, that record helps narrow down where to look.",
-      "Reliable operation is part of the project, too. Monitoring, updates, and backups are useful habits to learn alongside getting the first version running.",
-    ],
+    date: "Publication date",
+    title: "A small server",
+    description: "Learning systems one practical layer at a time.",
   },
 ];
 
-const experience = [
-  {
-    date: "CURRENT",
-    title: "Independent learning",
-    detail:
-      "Learning through practical projects, with a focus on frontend development, APIs, and backend fundamentals.",
-  },
-  {
-    date: "ONGOING",
-    title: "Technical exploration",
-    detail:
-      "Exploring Linux, server administration, networking, and small automation projects.",
-  },
-];
+const skills = ["React", "JavaScript", "HTML", "CSS", "Python", "Flask", "Linux", "Git", "VS Code", "Figma"];
 
-const skillGroups = [
-  { label: "FRONTEND", skills: ["React", "JavaScript", "HTML", "CSS"] },
-  { label: "DEVELOPMENT", skills: ["Python", "Flask"] },
-  { label: "TOOLS", skills: ["Linux", "Git", "VS Code", "Figma"] },
-];
-
-const contact = {
-  email: "your.email@example.com",
-  github: "https://github.com/Lynton15",
-  linkedin: "https://www.linkedin.com/",
-};
-
-function SocialIcon({ type }) {
-  if (type === "github") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.78 2.02 3.37 1.44.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.3-2.62 5.25-5.11 5.52.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-      </svg>
-    );
-  }
-  if (type === "linkedin") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5.2 3.3a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9h3.6v11.6H3.4V9Zm5.8 0h3.4v1.6h.05c.48-.91 1.65-1.87 3.4-1.87 3.64 0 4.32 2.4 4.32 5.52v6.35h-3.6v-5.63c0-1.34-.02-3.06-1.87-3.06s-2.16 1.46-2.16 2.97v5.72H9.2V9Z" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 5.5h18v13H3v-13Zm1.5 1.4 7.5 5.7 7.5-5.7" />
-    </svg>
-  );
-}
-
-function SocialRail() {
-  return (
-    <aside className="social-rail" aria-label="Social links">
-      <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
-        <SocialIcon type="github" />
-      </a>
-      <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
-        <SocialIcon type="linkedin" />
-      </a>
-      <a href={`mailto:${contact.email}`} aria-label="Email" title="Email">
-        <SocialIcon type="mail" />
-      </a>
-    </aside>
-  );
-}
-
-function PreviewArtwork({ section }) {
-  return (
-    <span className="preview-art">
-      <img
-        className="preview-gif"
-        src={`/previews/${section}.gif`}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-      />
-    </span>
-  );
-}
-
-function Portrait() {
-  const [imageAvailable, setImageAvailable] = useState(true);
-
-  return (
-    <div className="portrait-frame">
-      <div className="portrait-mat">
-        {imageAvailable ? (
-          <img
-            className="portrait-image"
-            src="/portrait.jpg"
-            alt="Portrait of Lynton"
-            onError={() => setImageAvailable(false)}
-          />
-        ) : (
-          <div className="portrait-placeholder">
-            <span className="portrait-monogram">L.</span>
-            <span className="portrait-caption">PORTRAIT</span>
-            <span className="portrait-instruction">ADD public/portrait.jpg</span>
-          </div>
-        )}
-      </div>
-      <span className="portrait-edition">FIG. 01 — LYNTON</span>
-    </div>
-  );
-}
-
-function AboutContent() {
-  return (
-    <div className="note-copy about-note-content">
-      <p className="note-lead">
-        Hello, I’m Lynton — a developer in progress, interested in making useful
-        digital experiences and understanding how they work from the inside out.
-      </p>
-      <div className="note-columns">
-        <section>
-          <h3>Interests</h3>
-          <p>
-            I’m especially interested in frontend development, APIs, Python,
-            Linux, and the details that make a digital experience feel clear.
-          </p>
-        </section>
-        <section>
-          <h3>Learning &amp; making</h3>
-          <p>
-            I learn by building, experimenting, and working through practical
-            problems one step at a time. Curiosity and steady improvement guide
-            my approach.
-          </p>
-        </section>
-        <section>
-          <h3>Looking ahead</h3>
-          <p>
-            My goal is to keep growing as a developer and make thoughtful,
-            useful work while strengthening my understanding of the systems
-            behind it.
-          </p>
-        </section>
-      </div>
-    </div>
-  );
-}
-
-function ProjectsContent() {
-  return (
-    <div className="project-notes">
-      {projects.map((project, index) => (
-        <article className="project-note" key={project.name}>
-          <div
-            className={`project-artwork project-artwork--${project.artwork}`}
-            role="img"
-            aria-label={`Illustrative visual for ${project.name}`}
-          >
-            <span className="artwork-window">
-              <span className="artwork-detail artwork-detail--one" />
-              <span className="artwork-detail artwork-detail--two" />
-              <span className="artwork-detail artwork-detail--three" />
-            </span>
-          </div>
-          <span className="project-note-number">0{index + 1}</span>
-          <div className="project-note-copy">
-            <p className="note-kicker">{project.category}</p>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <div className="project-technologies" aria-label="Technologies">
-              {project.technologies.map((technology) => (
-                <span key={technology}>{technology}</span>
-              ))}
-            </div>
-            <span className="project-unavailable">Project link to add</span>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-function BlogContent({ selectedArticle, onSelectArticle }) {
-  const article = articles[selectedArticle];
-
-  return (
-    <div className="blog-notes">
-      <nav className="blog-index" aria-label="Blog notes">
-        {articles.map((item, index) => (
-          <button
-            className={index === selectedArticle ? "is-selected" : ""}
-            type="button"
-            key={item.title}
-            onClick={() => onSelectArticle(index)}
-            aria-pressed={index === selectedArticle}
-          >
-            <span className="blog-index-number">0{index + 1}</span>
-            <span>{item.title}</span>
-          </button>
-        ))}
-      </nav>
-      <article className="blog-article" key={article.title}>
-        <p className="note-kicker">{article.date}</p>
-        <h3>{article.title}</h3>
-        <p className="blog-introduction">{article.introduction}</p>
-        <div className="article-body">
-          {article.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </article>
-    </div>
-  );
-}
-
-function ExperienceContent() {
-  return (
-    <div className="experience-notes">
-      <p className="note-lead">
-        A growing practice shaped by projects, curiosity, and continued learning.
-      </p>
-      <div className="timeline">
-        {experience.map((item, index) => (
-          <article className="timeline-entry" key={item.title}>
-            <span className="timeline-date">{item.date}</span>
-            <span className="timeline-index">0{index + 1}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.detail}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p className="editable-note">
-        Add or edit your roles, projects, and dates in the experience list in{" "}
-        <code>App.jsx</code>.
-      </p>
-    </div>
-  );
-}
-
-function SkillsContent() {
-  return (
-    <div className="skills-notes">
-      <p className="note-lead">
-        A growing toolkit, shaped by practice and the things I’m building.
-      </p>
-      <div className="skill-groups">
-        {skillGroups.map((group) => (
-          <section className="skill-group" key={group.label}>
-            <h3>{group.label}</h3>
-            <ul>
-              {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ContactContent() {
-  return (
-    <div className="contact-notes">
-      <p className="note-lead">
-        Have an idea, an opportunity, or a question? I’d be happy to hear from you.
-      </p>
-      <div className="contact-details">
-        <a href={`mailto:${contact.email}`}>
-          <span>Email</span>
-          <strong>{contact.email}</strong>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href={contact.github} target="_blank" rel="noreferrer">
-          <span>GitHub</span>
-          <strong>Lynton15</strong>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href={contact.linkedin} target="_blank" rel="noreferrer">
-          <span>LinkedIn</span>
-          <strong>View LinkedIn</strong>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p className="editable-note">
-        Update your email and profile links in the <code>contact</code> object in{" "}
-        <code>App.jsx</code>.
-      </p>
-    </div>
-  );
-}
-
-function Notepaper({ section, onClose }) {
-  const [selectedArticle, setSelectedArticle] = useState(0);
-  const closeButtonRef = useRef(null);
-  const selectedNavigation = navigation.find((item) => item.id === section);
-
+function Intro({ onDone }) {
   useEffect(() => {
-    closeButtonRef.current?.focus();
-  }, []);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      onDone();
+      return undefined;
+    }
 
-  let content;
-  switch (section) {
-    case "about":
-      content = <AboutContent />;
-      break;
-    case "projects":
-      content = <ProjectsContent />;
-      break;
-    case "blog":
-      content = (
-        <BlogContent
-          selectedArticle={selectedArticle}
-          onSelectArticle={setSelectedArticle}
-        />
-      );
-      break;
-    case "experience":
-      content = <ExperienceContent />;
-      break;
-    case "skills":
-      content = <SkillsContent />;
-      break;
-    case "contact":
-      content = <ContactContent />;
-      break;
-    default:
-      content = null;
-  }
+    const timeline = gsap.timeline({
+      onComplete: onDone,
+      defaults: { ease: "power3.inOut" },
+    });
+    timeline
+      .from(".intro-strip--black", { x: "110vw", y: "-40vh", rotate: 18, duration: 0.8 })
+      .from(".intro-strip--sand", { x: "115vw", y: "-45vh", rotate: 18, duration: 0.8 }, "<.08")
+      .from(".intro-strip--gold", { x: "120vw", y: "-50vh", rotate: 18, duration: 0.8 }, "<.12")
+      .to(".intro-strip", { x: "-34vw", y: "55vh", duration: 0.9, stagger: 0.08 })
+      .to(".intro-strip", { x: "0", y: "0", duration: 0.7, stagger: 0.05 })
+      .to(".intro-pop", { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1 })
+      .to(".intro-curtain--left", { xPercent: -110, duration: 0.8 })
+      .to(".intro-curtain--right", { xPercent: 110, duration: 0.8 }, "<");
+
+    const fallback = window.setTimeout(onDone, 4200);
+    return () => {
+      window.clearTimeout(fallback);
+      timeline.kill();
+    };
+  }, [onDone]);
 
   return (
-    <div className="paper-overlay" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <section
-        className="notepaper"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="notepaper-title"
-      >
-        <button
-          className="paper-close"
-          type="button"
-          onClick={onClose}
-          aria-label="Close notepaper"
-          title="Close"
-          ref={closeButtonRef}
-        >
-          <span aria-hidden="true">×</span>
-        </button>
-        <header className="paper-heading">
-          <p className="paper-overline">LYNTON — PERSONAL NOTES</p>
-          <h2 id="notepaper-title">{selectedNavigation?.label}</h2>
-          <span className="paper-rule" />
-        </header>
-        <div className="paper-content">{content}</div>
-        <footer className="paper-footer">
-          <span>AN OPEN NOTEBOOK</span>
-          <span>{selectedNavigation?.label?.toUpperCase()} / 06</span>
-        </footer>
-      </section>
+    <div className="intro" role="presentation">
+      <div className="intro-pop" aria-hidden="true">
+        <div className="intro-strip intro-strip--black" />
+        <div className="intro-strip intro-strip--sand" />
+        <div className="intro-strip intro-strip--gold" />
+      </div>
+      <div className="intro-curtain intro-curtain--left" />
+      <div className="intro-curtain intro-curtain--right" />
+      <button className="intro-skip" type="button" onClick={onDone}>Skip intro</button>
     </div>
   );
 }
 
 export default function App() {
-  const [openSection, setOpenSection] = useState(null);
-  const [isClosing, setIsClosing] = useState(false);
-  const activeNavigationRef = useRef(null);
-  const closeTimerRef = useRef(null);
-
-  const closeNotepaper = useCallback(() => {
-    if (!openSection || closeTimerRef.current !== null) return;
-    setIsClosing(true);
-    closeTimerRef.current = window.setTimeout(() => {
-      closeTimerRef.current = null;
-      setOpenSection(null);
-      setIsClosing(false);
-      activeNavigationRef.current?.focus();
-    }, 360);
-  }, [openSection]);
+  const [introVisible, setIntroVisible] = useState(true);
+  const [activeSection, setActiveSection] = useState("home");
+  const [formStatus, setFormStatus] = useState("");
 
   useEffect(() => {
-    if (!openSection) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") closeNotepaper();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      window.clearTimeout(closeTimerRef.current);
-    };
-  }, [closeNotepaper, openSection]);
+    if (introVisible) return undefined;
 
-  function openNotepaper(section, event) {
-    window.clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = null;
-    activeNavigationRef.current = event.currentTarget;
-    setIsClosing(false);
-    setOpenSection(section);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const context = gsap.context(() => {
+      if (!reduceMotion) {
+        gsap.from(".hero-kicker, .hero-title, .hero-subtitle, .hero-link", {
+          y: 48,
+          opacity: 0,
+          duration: 1,
+          stagger: 0.12,
+          ease: "power3.out",
+        });
+        gsap.from(".hero-image", {
+          x: 160,
+          scale: 0.94,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power3.out",
+        });
+
+        gsap.utils.toArray(".reveal").forEach((element) => {
+          gsap.from(element, {
+            y: 55,
+            opacity: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: { trigger: element, start: "top 82%", once: true },
+          });
+        });
+
+        gsap.from(".project-card", {
+          y: "22vh",
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.16,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".projects-grid", start: "top 78%" },
+        });
+
+        gsap.from(".blog-card", {
+          y: "18vh",
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.14,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".blog-grid", start: "top 82%" },
+        });
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -55%", threshold: 0 },
+    );
+    navigation.forEach(({ id }) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      context.revert();
+      observer.disconnect();
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
+  }, [introVisible]);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const subject = String(data.get("subject") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    if (!name || !email || !subject || !message) {
+      setFormStatus("Please complete every field.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFormStatus("Please enter a valid email address.");
+      return;
+    }
+
+    const body = `Name: ${name}%0AEmail: ${email}%0A%0A${encodeURIComponent(message)}`;
+    window.location.href = `mailto:your.email@example.com?subject=${encodeURIComponent(subject)}&body=${body}`;
   }
 
   return (
-    <main className="site-shell">
-      <section className="home-stage" aria-label="Lynton's portfolio">
-        <header className="stage-header">
-          <a className="wordmark" href="#home" aria-label="Lynton portfolio home">
-            L<span>.</span>
-          </a>
-          <span className="stage-edition">PORTFOLIO / 2026</span>
-        </header>
-
-        <div className="portrait-stage" id="home">
-          <Portrait />
-        </div>
-
-        <nav className="floating-nav" aria-label="Portfolio sections">
-          {navigation.map((item, index) => (
-            <button
-              className={`floating-link floating-link--${item.id}`}
-              style={{ "--x": item.x, "--y": item.y }}
-              type="button"
-              key={item.id}
-              onClick={(event) => openNotepaper(item.id, event)}
-              aria-haspopup="dialog"
-              aria-label={`Open ${item.label}`}
-            >
-              <span className="floating-index">0{index + 1}</span>
-              <span className="floating-label">{item.label}</span>
-              <span className="hover-preview" aria-hidden="true">
-                <PreviewArtwork section={item.id} />
-                <span className="preview-caption">{item.label}</span>
-              </span>
-            </button>
-          ))}
+    <>
+      {introVisible && <Intro onDone={() => setIntroVisible(false)} />}
+      <main className="site-shell" aria-hidden={introVisible}>
+        <nav className="main-nav" aria-label="Primary navigation">
+          <a className="ly-mark" href="#home" aria-label="Go to home">LY</a>
+          <div className="nav-links">
+            {navigation.map((item) => (
+              <a
+                className={activeSection === item.id ? "is-active" : ""}
+                href={`#${item.id}`}
+                key={item.id}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <a className="resume-link" href="/resume.pdf" download>View resume</a>
         </nav>
 
-        <footer className="stage-footer">
-          <span>BUILD · LEARN · CREATE</span>
-          <span>SELECT A NOTE TO OPEN</span>
+        <section className="hero section" id="home">
+          <div className="hero-copy">
+            <p className="hero-kicker">Lynton Oreb · Portfolio</p>
+            <h1 className="hero-title">Building a smarter <em>tomorrow.</em></h1>
+            <p className="hero-subtitle">Developer. Innovator. Athlete.</p>
+            <a className="hero-link" href="#about">Explore my journey <span>→</span></a>
+          </div>
+          <figure className="hero-portrait">
+            <img
+              className="hero-image"
+              src="/previews/lynton_oreb.jpeg"
+              alt="Portrait of Lynton Oreb"
+            />
+          </figure>
+        </section>
+
+        <section className="about section" id="about">
+          <div className="section-heading reveal">
+            <p className="eyebrow">01 · About</p>
+            <h2>I learn by making, <em>testing,</em> and improving.</h2>
+          </div>
+          <div className="about-grid">
+            <p className="about-lead reveal">
+              Hello, I’m Lynton — a developer in progress interested in useful digital experiences and understanding how they work from the inside out.
+            </p>
+            <div className="about-columns reveal">
+              <article>
+                <span>01</span>
+                <h3>Interests</h3>
+                <p>Frontend development, APIs, Python, Linux, and the details that make a digital experience feel clear.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Learning</h3>
+                <p>I build, experiment, and work through practical problems one step at a time.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Looking ahead</h3>
+                <p>My goal is to keep growing as a developer and make thoughtful, useful work.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="knowledge section" aria-labelledby="knowledge-title">
+          <div className="knowledge-heading reveal">
+            <p className="eyebrow">02 · Journey</p>
+            <h2 id="knowledge-title">Knowledge &amp; experience</h2>
+          </div>
+          <div className="journey-grid">
+            <div className="journey-column reveal">
+              <p className="journey-label">My knowledge</p>
+              <ul className="skill-list">
+                {skills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </div>
+            <div className="journey-column reveal">
+              <p className="journey-label">Experience</p>
+              <article className="experience-entry">
+                <time>Current</time>
+                <h3>Independent learning</h3>
+                <p>Practical projects focused on frontend development, APIs, and backend fundamentals.</p>
+              </article>
+              <article className="experience-entry">
+                <time>Ongoing</time>
+                <h3>Technical exploration</h3>
+                <p>Linux, server administration, networking, and small automation projects.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="projects section" id="projects">
+          <header className="section-heading projects-heading reveal">
+            <p className="eyebrow">03 · Selected work</p>
+            <h2>Projects built to <em>move ideas forward.</em></h2>
+          </header>
+          <div className="projects-grid">
+            {projects.map((project, index) => (
+              <article className="project-card" key={project.title}>
+                <div className={`project-image project-image--${index + 1}`}>
+                  <span>0{index + 1}</span>
+                </div>
+                <p className="card-category">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="technology-list">
+                  {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
+                <span className="project-link">Project link to add →</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="blog section" id="blog">
+          <header className="section-heading reveal">
+            <p className="eyebrow">04 · Notes</p>
+            <h2>Writing from the <em>process.</em></h2>
+          </header>
+          <div className="blog-grid">
+            {articles.map((article, index) => (
+              <article className="blog-card" key={article.title}>
+                <div className={`blog-cover blog-cover--${index + 1}`}>
+                  <span>LY / {String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <time>{article.date}</time>
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+                <span className="project-link">Article to add →</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="skating section" id="skating">
+          <div className="skating-copy reveal">
+            <p className="eyebrow">05 · Skating &amp; sport</p>
+            <h2>Speed.<br /><em>Discipline.</em><br />Grit.</h2>
+            <p>From the track to the grind, skating has taught me focus, resilience, and the never-give-up mindset.</p>
+          </div>
+          <div className="skating-visual reveal" role="img" aria-label="Skating photograph placeholder">
+            <span>SKATING / PHOTOGRAPH</span>
+          </div>
+        </section>
+
+        <section className="contact section" id="contact">
+          <div className="contact-heading reveal">
+            <p className="eyebrow">06 · Contact</p>
+            <h2>Let&apos;s create something <em>meaningful.</em></h2>
+            <p>Have an idea, a project, or an opportunity? I&apos;d love to hear from you.</p>
+          </div>
+          <form className="contact-form reveal" onSubmit={handleSubmit} noValidate>
+            <label>Name<input name="name" type="text" autoComplete="name" /></label>
+            <label>Email<input name="email" type="email" autoComplete="email" /></label>
+            <label>Subject<input name="subject" type="text" /></label>
+            <label>Message<textarea name="message" rows="5" /></label>
+            <button type="submit">Send message <span>→</span></button>
+            <p className="form-status" role="status">{formStatus}</p>
+          </form>
+        </section>
+
+        <footer className="footer">
+          <a className="ly-mark ly-mark--footer" href="#home">LY</a>
+          <p>Developer · Innovator · Athlete</p>
+          <div className="footer-links">
+            <a href="https://github.com/Lynton15" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="mailto:your.email@example.com">Email</a>
+          </div>
+          <p>© 2026 Lynton Oreb</p>
         </footer>
-      </section>
-
-      <SocialRail />
-
-      {openSection && (
-        <div className={isClosing ? "paper-layer is-closing" : "paper-layer"}>
-          <Notepaper section={openSection} onClose={closeNotepaper} />
-        </div>
-      )}
-    </main>
+      </main>
+    </>
   );
 }
