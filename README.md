@@ -1,16 +1,24 @@
-# React + Vite
+# Lynton — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single-screen React portfolio built with Vite. Its section navigation opens
+each topic as a full-screen notepaper.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+Open the local address printed by Vite. Run `npm run build` to create a
+production build.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Personalise the content
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Add your photograph as `public/portrait.jpg`. It is displayed in grayscale;
+  until the file is added, the homepage shows a portrait placeholder.
+- Update the `contact` object near the top of `src/App.jsx` with your email and
+  profile links.
+- Edit the project, experience, skills, and blog data in `src/App.jsx`.
+- Replace the small animated section previews in `public/previews/` if you
+  have previews you would rather use.

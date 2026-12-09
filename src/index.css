@@ -4,18 +4,23 @@
 
 html {
   min-width: 320px;
-  min-height: 100%;
+  width: 100%;
+  height: 100svh;
   background-color: #B6BFC1;
+  overflow: hidden;
 }
 
 body {
   min-width: 320px;
-  min-height: 100vh;
+  width: 100%;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
 }
 
 #root {
-  min-height: 100vh;
+  width: 100%;
+  height: 100%;
 }
 
 ::selection {

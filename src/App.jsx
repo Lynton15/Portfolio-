@@ -140,11 +140,15 @@ function SocialRail() {
 
 function PreviewArtwork({ section }) {
   return (
-    <span className={`preview-art preview-art--${section}`} aria-hidden="true">
-      <span className="preview-mark" />
-      <span className="preview-line preview-line--one" />
-      <span className="preview-line preview-line--two" />
-      <span className="preview-line preview-line--three" />
+    <span className="preview-art">
+      <img
+        className="preview-gif"
+        src={`/previews/${section}.gif`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
     </span>
   );
 }

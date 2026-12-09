@@ -44,7 +44,7 @@ button {
   position: relative;
   width: 100%;
   height: 100svh;
-  min-height: 500px;
+  min-height: 100svh;
   overflow: hidden;
 }
 
@@ -191,7 +191,7 @@ button {
 .floating-link:hover,
 .floating-link:focus-visible {
   color: var(--carmine);
-  transform: translate(-50%, -50%) translateY(-2px);
+  transform: translate(-50%, -50%);
 }
 
 .floating-link:focus-visible {
@@ -265,8 +265,8 @@ button {
 }
 
 .floating-link--skills .hover-preview {
-  bottom: calc(100% + 13px);
-  left: 0;
+  right: calc(100% + 13px);
+  bottom: 0;
   transform: translateY(5px);
 }
 
@@ -277,138 +277,16 @@ button {
 }
 
 .preview-art {
-  position: relative;
   display: block;
-  height: 66px;
   overflow: hidden;
   border: 1px solid rgba(17, 19, 20, .22);
-  background-color: rgba(182, 191, 193, .72);
 }
 
-.preview-mark,
-.preview-line {
-  position: absolute;
+.preview-gif {
   display: block;
-  border-color: var(--carmine);
-}
-
-.preview-mark {
-  top: 15px;
-  left: 15px;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--carmine);
-  animation: preview-drift 2.8s ease-in-out infinite alternate;
-}
-
-.preview-line {
-  left: 57px;
-  width: 45px;
-  height: 1px;
-  background-color: rgba(17, 19, 20, .62);
-}
-
-.preview-line--one { top: 22px; }
-.preview-line--two { top: 32px; width: 35px; }
-.preview-line--three { top: 42px; width: 40px; }
-
-.preview-art--about .preview-mark {
-  width: 15px;
-  height: 15px;
-  top: 10px;
-  left: 23px;
-  border-radius: 50%;
-}
-
-.preview-art--about::after {
-  position: absolute;
-  top: 29px;
-  left: 15px;
-  width: 31px;
-  height: 25px;
-  border: 1px solid var(--carmine);
-  border-radius: 50% 50% 2px 2px;
-  content: "";
-}
-
-.preview-art--projects .preview-mark {
-  top: 14px;
-  left: 13px;
-  width: 36px;
-  height: 26px;
-  border-radius: 2px;
-}
-
-.preview-art--projects::after {
-  position: absolute;
-  top: 42px;
-  left: 9px;
-  width: 44px;
-  height: 2px;
-  background-color: var(--carmine);
-  content: "";
-}
-
-.preview-art--blog .preview-mark {
-  top: 7px;
-  left: 22px;
-  width: 25px;
-  height: 38px;
-  border-radius: 1px;
-}
-
-.preview-art--experience .preview-mark {
-  top: 9px;
-  left: 28px;
-  width: 1px;
-  height: 47px;
-  border: 0;
-  border-left: 1px solid var(--carmine);
-}
-
-.preview-art--experience::before,
-.preview-art--experience::after {
-  position: absolute;
-  left: 24px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--carmine);
-  border-radius: 50%;
-  background-color: var(--mist);
-  content: "";
-}
-
-.preview-art--experience::before { top: 15px; }
-.preview-art--experience::after { top: 39px; }
-
-.preview-art--skills .preview-mark {
-  top: 11px;
-  left: 13px;
-  width: 38px;
-  height: 38px;
-  border: 0;
-  background-image: radial-gradient(circle, var(--carmine) 1px, transparent 2px);
-  background-size: 10px 10px;
-}
-
-.preview-art--contact .preview-mark {
-  top: 16px;
-  left: 13px;
-  width: 39px;
-  height: 27px;
-  border-radius: 2px;
-}
-
-.preview-art--contact::after {
-  position: absolute;
-  top: 14px;
-  left: 17px;
-  width: 26px;
-  height: 26px;
-  border-right: 1px solid var(--carmine);
-  border-bottom: 1px solid var(--carmine);
-  transform: rotate(45deg) scale(.72);
-  content: "";
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .preview-caption {
@@ -419,11 +297,6 @@ button {
   letter-spacing: .18em;
   text-align: left;
   text-transform: uppercase;
-}
-
-@keyframes preview-drift {
-  from { transform: translateY(0); }
-  to { transform: translateY(3px); }
 }
 
 .social-rail {
@@ -450,7 +323,6 @@ button {
 .social-rail a:hover,
 .social-rail a:focus-visible {
   color: var(--carmine);
-  transform: translateX(-2px);
 }
 
 .social-rail a:focus-visible {
@@ -1106,7 +978,7 @@ button {
   .floating-link--about { --x: 23% !important; --y: 22% !important; }
   .floating-link--projects { --x: 77% !important; --y: 22% !important; }
   .floating-link--blog { --x: 11% !important; --y: 49% !important; }
-  .floating-link--experience { --x: 89% !important; --y: 49% !important; }
+  .floating-link--experience { --x: 88% !important; --y: 49% !important; }
   .floating-link--skills { --x: 24% !important; --y: 77% !important; }
   .floating-link--contact { --x: 76% !important; --y: 77% !important; }
 
@@ -1114,11 +986,27 @@ button {
     width: 115px;
   }
 
-  .preview-art {
-    height: 56px;
+  .floating-link--blog .hover-preview {
+    top: calc(100% + 10px);
+    left: -9px;
+    width: 78px;
+  }
+
+  .floating-link--experience .hover-preview {
+    top: calc(100% + 10px);
+    right: 0;
+    width: 78px;
+  }
+
+  .floating-link--skills .hover-preview,
+  .floating-link--contact .hover-preview {
+    top: calc(100% + 10px);
+    right: 0;
+    bottom: auto;
   }
 
   .social-rail {
+    top: 38%;
     right: 10px;
     gap: 13px;
   }
@@ -1262,14 +1150,59 @@ button {
   }
 }
 
+@media (max-width: 350px) {
+  .floating-link--experience { --x: 88% !important; }
+
+  .floating-link--blog .hover-preview,
+  .floating-link--experience .hover-preview {
+    width: 62px;
+  }
+
+  .floating-link--experience .floating-label {
+    font-size: 9px;
+  }
+
+  .social-rail {
+    top: 35%;
+  }
+}
+
 @media (max-height: 620px) and (min-width: 561px) {
+  .social-rail { top: 18%; }
+
   .portrait-stage {
-    height: 46vh;
-    min-height: 240px;
+    width: min(25vw, 210px);
+    height: min(48vh, 310px);
+    min-height: 0;
   }
 
   .stage-header { top: 18px; }
   .stage-footer { bottom: 16px; }
+
+  .floating-link--about,
+  .floating-link--projects { --y: 25% !important; }
+
+  .floating-link--skills,
+  .floating-link--contact { --y: 78% !important; }
+
+  .floating-link--about .hover-preview {
+    top: calc(100% + 13px);
+    right: calc(100% + 13px);
+    bottom: auto;
+    left: auto;
+    transform: translateY(-5px);
+  }
+
+  .floating-link--projects .hover-preview {
+    top: calc(100% + 13px);
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 13px);
+    width: 84px;
+    transform: translateY(-5px);
+  }
+
+  .floating-link--experience .hover-preview { right: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
