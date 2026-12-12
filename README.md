@@ -6,11 +6,11 @@ The site presents Lynton’s developer journey through a full-screen introductio
 
 ## Features
 
-- Cinematic GSAP introduction with skip and reduced-motion support
-- Session-only intro playback
+- Scroll-scrubbed GSAP hero opening and split transition
+- Reversible section, timeline, card, and contact reveals tied to scroll progress
 - Fixed responsive navigation with active-section highlighting
 - Editorial hero, about, timeline, projects, blog, skating, and contact sections
-- Scroll-triggered reveal animations
+- ScrollTrigger pinning, scrubbed transitions, and reversible reveals
 - Responsive desktop, tablet, and mobile layouts
 - Keyboard-visible focus styles
 - Required-field and email-format contact validation
@@ -146,7 +146,7 @@ Update the heading and supporting statement in [src/components/Skating.jsx](src/
 
 ## Animation and accessibility
 
-The main GSAP setup and ScrollTrigger cleanup are organised in [src/App.jsx](src/App.jsx). Components use semantic HTML, the navigation supports keyboard focus, and nonessential motion is reduced or disabled through `prefers-reduced-motion`.
+The main GSAP setup and ScrollTrigger cleanup are organised in [src/App.jsx](src/App.jsx). Every animation is tied to scroll progress and reverses naturally when scrolling upward. Components use semantic HTML, the navigation supports keyboard focus, and nonessential motion is disabled through `prefers-reduced-motion`.
 
 ## Asset guide
 

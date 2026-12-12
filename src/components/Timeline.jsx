@@ -8,13 +8,18 @@ export default function Timeline() {
         <h2 id="knowledge-title">Knowledge &amp; experience</h2>
       </div>
       <div className="journey-grid">
-        <div className="journey-column reveal">
+        <div className="journey-track" aria-hidden="true">
+          <span className="journey-line-fill" />
+          <span className="journey-dot journey-dot--left" />
+          <span className="journey-dot journey-dot--right" />
+        </div>
+        <div className="journey-column journey-column--knowledge">
           <p className="journey-label">My knowledge</p>
           <ul className="skill-list">
             {skills.map((skill) => <li key={skill}>{skill}</li>)}
           </ul>
         </div>
-        <div className="journey-column reveal">
+        <div className="journey-column journey-column--experience">
           <p className="journey-label">Experience</p>
           <article className="experience-entry">
             <time>Current</time>

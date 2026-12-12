@@ -25,7 +25,7 @@
   .nav-links { gap: 5px; }
   .nav-links a { font-size: 8px; }
   .resume-link { max-width: 72px; padding: 8px 5px; text-align: center; font-size: 7px; line-height: 1.2; }
-  .hero { min-height: 760px; align-items: end; padding: 100px 18px 60px; }
+  .hero { min-height: max(760px, 100svh); align-items: end; padding: 100px 18px 60px; }
   .hero-copy { align-self: end; }
   .hero-title { max-width: 430px; font-size: clamp(58px, 18vw, 78px); }
   .hero-subtitle { margin: 22px 0; }
@@ -39,6 +39,8 @@
   .journey-grid { grid-template-columns: 1fr; margin-top: 55px; }
   .journey-column { min-height: auto; padding: 30px 22px; }
   .journey-column:first-child { border-right: 0; border-bottom: 1px solid rgba(197,163,107,.25); }
+  .journey-column:first-child, .journey-column:last-child { padding-right: 22px; padding-left: 22px; }
+  .journey-track { display: none; }
   .projects-grid, .blog-grid { grid-template-columns: 1fr; }
   .project-image { aspect-ratio: 5/4; }
   .skating { min-height: auto; }
@@ -53,4 +55,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .intro { display: none; }
 }

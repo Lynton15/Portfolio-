@@ -20,6 +20,7 @@
 .knowledge { background: #0d0d0d; }
 .knowledge-heading { text-align: center; }
 .journey-grid {
+  position: relative;
   max-width: 1100px;
   margin: 100px auto 0;
   display: grid;
@@ -28,7 +29,30 @@
   border-bottom: 1px solid rgba(197,163,107,.25);
 }
 .journey-column { position: relative; min-height: 390px; padding: 40px 50px; }
-.journey-column:first-child { border-right: 1px solid rgba(197,163,107,.25); }
+.journey-track {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(197,163,107,.2);
+  pointer-events: none;
+}
+.journey-line-fill { position: absolute; inset: 0; background: var(--gold); transform: scaleY(0); }
+.journey-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--sand);
+  box-shadow: 0 0 12px rgba(197,163,107,.45);
+}
+.journey-column:first-child { padding-right: 62px; }
+.journey-column:last-child { padding-left: 62px; }
 .journey-label { margin: 0 0 36px; color: var(--gold); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
 .skill-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .skill-list li { padding-bottom: 12px; border-bottom: 1px solid rgba(214,197,167,.12); }
