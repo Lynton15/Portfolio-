@@ -1,3 +1,8 @@
+
+/* ========================================
+   NAVBAR — MAIN CONTAINER
+======================================== */
+
 .main-nav {
   position: fixed;
   z-index: 30;
@@ -16,9 +21,37 @@
   backdrop-filter: blur(16px);
 }
 
-.ly-mark { width: fit-content; font: 500 25px/1 var(--display); letter-spacing: -0.08em; }
-.nav-links { display: flex; justify-content: center; gap: clamp(18px, 2.8vw, 44px); }
-.nav-links a { position: relative; color: var(--muted); font-size: 12px; }
+
+/* ========================================
+   NAVBAR — LOGO
+======================================== */
+
+.ly-mark {
+  width: fit-content;
+  font: 500 25px/1 var(--display);
+  letter-spacing: -0.08em;
+}
+
+
+/* ========================================
+   NAVBAR — NAVIGATION LINKS
+======================================== */
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: clamp(18px, 2.8vw, 44px);
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* Navigation Link Underline */
+
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -29,8 +62,23 @@
   background: var(--gold);
   transition: right 0.25s ease;
 }
-.nav-links a.is-active { color: var(--ivory); }
-.nav-links a.is-active::after { right: 0; }
+
+
+/* Active Navigation Link */
+
+.nav-links a.is-active {
+  color: var(--ivory);
+}
+
+.nav-links a.is-active::after {
+  right: 0;
+}
+
+
+/* ========================================
+   NAVBAR — RESUME BUTTON
+======================================== */
+
 .resume-link {
   justify-self: end;
   padding: 10px 14px;

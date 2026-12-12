@@ -1,7 +1,16 @@
-import { useEffect, useState } from "react";
+
+/* =========================================
+   1. IMPORTS
+========================================= */
+
+import { useEffect, useState, useCallback } from "react";
+
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Components
 import Navbar from "./components/Navbar";
+import IntroAnimation from "./components/IntroAnimation";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Timeline from "./components/Timeline";
@@ -10,68 +19,259 @@ import Blogs from "./components/Blogs";
 import Skating from "./components/Skating";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+
+// Data
 import { navigation } from "./data/portfolioData";
+
+
+/* =========================================
+   2. GSAP PLUGIN REGISTRATION
+========================================= */
 
 gsap.registerPlugin(ScrollTrigger);
 
+
+/* =========================================
+   3. MAIN APP COMPONENT
+========================================= */
+
 export default function App() {
+
+  /* -----------------------------------------
+     STATE MANAGEMENT
+  ----------------------------------------- */
+
+  const [introComplete, setIntroComplete] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  useEffect(() => {
-    const context = gsap.context(() => {
-      const motion = gsap.matchMedia();
 
-      motion.add("(prefers-reduced-motion: no-preference)", () => {
-        const mobile = window.matchMedia("(max-width: 700px)").matches;
-        const opening = gsap.timeline({
+  /* -----------------------------------------
+     INTRO COMPLETION HANDLER
+  ----------------------------------------- */
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroComplete(true);
+  }, []);
+
+
+  /* =========================================
+     4. GSAP ANIMATION INITIALIZATION
+  ========================================= */
+
+  useEffect(() => {
+
+    if (!introComplete) return;
+
+    const ctx = gsap.context(() => {
+
+
+      /* =======================================
+         4.1 HOME → ABOUT STICKY TRANSITION
+      ======================================= */
+
+      const track = document.querySelector(".home-about-track");
+      const hero = document.querySelector(".home-about-stage > .hero");
+      const photo = document.querySelector(".hero-portrait");
+      const copy = document.querySelector(".hero-copy");
+      const about = document.querySelector(".home-about-stage > .about");
+
+      if (track && hero && photo && copy && about) {
+
+        // About Elements
+
+        const heading = about.querySelector(".section-heading");
+        const lead = about.querySelector(".about-lead");
+        const columns = about.querySelector(".about-columns");
+        const cards = columns?.querySelectorAll("article");
+
+
+        /* ---------------------------------------
+           INITIAL STATES
+        --------------------------------------- */
+
+        gsap.set(about, {
+          autoAlpha: 0,
+          zIndex: 3,
+        });
+
+        gsap.set(hero, {
+          autoAlpha: 1,
+          zIndex: 2,
+        });
+
+
+        /* ---------------------------------------
+           HOME → ABOUT TIMELINE
+        --------------------------------------- */
+
+        const homeAbout = gsap.timeline({
           scrollTrigger: {
-            trigger: ".hero",
+            trigger: track,
             start: "top top",
-            end: () => `+=${Math.max(
-              window.innerHeight * (mobile ? 1.04 : 1.12),
-              document.querySelector(".hero").offsetHeight,
-            )}`,
+            end: "bottom bottom",
             scrub: 1,
-            pin: true,
-            pinSpacing: false,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
 
-        opening
-          .fromTo(".intro-strip--black",
-            { x: "110vw", y: "-65vh", rotation: -27, scale: 0.8, autoAlpha: 0 },
-            { x: "-5vw", y: "24vh", rotation: -27, scale: 1, autoAlpha: 1, duration: 0.8 },
-          )
-          .fromTo(".intro-strip--sand",
-            { x: "115vw", y: "-72vh", rotation: -27, scale: 0.8, autoAlpha: 0 },
-            { x: "0", y: "30vh", rotation: -27, scale: 1, autoAlpha: 1, duration: 0.8 },
-            "<0.08",
-          )
-          .fromTo(".intro-strip--gold",
-            { x: "120vw", y: "-79vh", rotation: -27, scale: 0.8, autoAlpha: 0 },
-            { x: "5vw", y: "36vh", rotation: -27, scale: 1, autoAlpha: 1, duration: 0.8 },
-            "<0.08",
-          )
-          .to(".intro-strip", { x: "-8vw", y: "42vh", duration: 0.65, stagger: 0.05 })
-          .to(".intro-strip", { x: 0, y: 0, duration: 0.6, stagger: 0.04 })
-          .to(".intro-pop", { scale: 1.65, autoAlpha: 0, duration: 0.45 })
-          .to(".intro-curtain--left", { xPercent: -105, duration: 0.75 })
-          .to(".intro-curtain--right", { xPercent: 105, duration: 0.75 }, "<")
-          .to(".intro-scroll-cue", { autoAlpha: 0, duration: 0.2 }, "<")
-          .fromTo(".hero-copy, .hero-portrait",
-            { x: (index) => (index === 0 ? -42 : 42), autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08 },
-            "<0.12",
-          )
-          .to(".hero-copy", { x: "-12vw", autoAlpha: 0, duration: 0.7 })
-          .to(".hero-portrait", { x: "12vw", autoAlpha: 0, duration: 0.7 }, "<")
-          .to(".hero-backdrop", { autoAlpha: 0, duration: 0.7 }, "<");
 
-        gsap.utils.toArray(".reveal:not(.journey-column)").forEach((element) => {
-          gsap.fromTo(element,
-            { y: 34, autoAlpha: 0 },
+        // Home Portrait Moves Up and Right
+
+        homeAbout.to(
+          photo,
+          {
+            x: () => window.innerWidth * 0.55,
+            y: () => -window.innerHeight * 0.8,
+            rotation: 28,
+            scale: 0.55,
+            ease: "none",
+          },
+          0
+        );
+
+
+        // Home Text Moves Up and Left
+
+        homeAbout.to(
+          copy,
+          {
+            x: () => -window.innerWidth * 0.55,
+            y: () => -window.innerHeight * 0.8,
+            rotation: -28,
+            scale: 0.55,
+            ease: "none",
+          },
+          0
+        );
+
+
+        // Home Elements Disappear
+
+        homeAbout.to(
+          [photo, copy],
+          {
+            autoAlpha: 0,
+            duration: 0.2,
+          },
+          0.32
+        );
+
+
+        // About Section Becomes Visible
+
+        homeAbout.to(
+          about,
+          {
+            autoAlpha: 1,
+            duration: 0.2,
+          },
+          0.38
+        );
+
+
+        // Heading Expands From the Centre
+
+        if (heading) {
+          homeAbout.fromTo(
+            heading,
+            {
+              scale: 0.12,
+              autoAlpha: 0,
+              transformOrigin: "center center",
+            },
+            {
+              scale: 1,
+              autoAlpha: 1,
+              ease: "power3.out",
+            },
+            0.42
+          );
+        }
+
+
+        // About Content Spreads From the Centre
+
+        if (lead) {
+          homeAbout.fromTo(
+            lead,
+            {
+              x: 90,
+              scale: 0.75,
+              autoAlpha: 0,
+              transformOrigin: "center center",
+            },
+            {
+              x: 0,
+              scale: 1,
+              autoAlpha: 1,
+              ease: "power3.out",
+            },
+            0.58
+          );
+        }
+
+        if (columns) {
+          homeAbout.fromTo(
+            columns,
+            {
+              x: -90,
+              scale: 0.75,
+              autoAlpha: 0,
+              transformOrigin: "center center",
+            },
+            {
+              x: 0,
+              scale: 1,
+              autoAlpha: 1,
+              ease: "power3.out",
+            },
+            0.58
+          );
+        }
+
+
+        // Three Content Cards Reveal Outward
+
+        if (cards?.length) {
+          homeAbout.fromTo(
+            cards,
+            {
+              y: 35,
+              scale: 0.8,
+              autoAlpha: 0,
+              transformOrigin: "center center",
+            },
+            {
+              y: 0,
+              scale: 1,
+              autoAlpha: 1,
+              stagger: 0.09,
+              ease: "power3.out",
+            },
+            0.68
+          );
+        }
+      }
+
+
+      /* =======================================
+         4.2 GENERAL SECTION REVEAL
+      ======================================= */
+
+      gsap.utils
+        .toArray(".reveal:not(.journey-column)")
+        .filter(
+          (element) =>
+            !element.closest(".home-about-stage .about")
+        )
+        .forEach((element) => {
+
+          gsap.fromTo(
+            element,
+            {
+              y: 34,
+              autoAlpha: 0,
+            },
             {
               y: 0,
               autoAlpha: 1,
@@ -82,116 +282,425 @@ export default function App() {
                 end: "top 57%",
                 scrub: 0.7,
               },
-            },
+            }
           );
+
         });
 
-        const journey = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".journey-grid",
-            start: "top 78%",
-            end: "bottom 38%",
-            scrub: 0.8,
-          },
-        });
-        journey
-          .fromTo(".journey-column--knowledge",
-            { x: -55, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 0.25 },
-          )
-          .fromTo(".journey-column--experience",
-            { x: 55, autoAlpha: 0 },
-            { x: 0, autoAlpha: 1, duration: 0.25 },
-            "<",
-          )
-          .fromTo(".journey-dot--left", { x: -58 }, { x: 0, duration: 0.35 })
-          .fromTo(".journey-dot--right", { x: 58 }, { x: 0, duration: 0.35 }, "<")
-          .fromTo(".journey-line-fill", { scaleY: 0 }, { scaleY: 1, duration: 0.65, transformOrigin: "top" })
-          .fromTo(".skill-list li, .experience-entry",
-            { y: 22, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, stagger: 0.12, duration: 0.8 },
-            "<0.08",
-          )
-          .to(".journey-column", { y: -24, autoAlpha: 0.45, stagger: 0.08, duration: 0.35 });
 
-        gsap.fromTo(".project-card",
-          { y: "15vh", autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            stagger: 0.14,
-            ease: "none",
-            scrollTrigger: { trigger: ".projects-grid", start: "top 82%", end: "top 28%", scrub: 0.8 },
-          },
-        );
-        gsap.fromTo(".blog-card",
-          { y: "13vh", autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            stagger: 0.14,
-            ease: "none",
-            scrollTrigger: { trigger: ".blog-grid", start: "top 82%", end: "top 28%", scrub: 0.8 },
-          },
-        );
-        gsap.fromTo(".skating-copy, .skating-visual",
-          { y: 28, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            stagger: 0.12,
-            ease: "none",
-            scrollTrigger: { trigger: ".skating", start: "top 76%", end: "top 34%", scrub: 0.8 },
-          },
-        );
-        gsap.fromTo(".contact-form > *",
-          { y: 20, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            stagger: 0.08,
-            ease: "none",
-            scrollTrigger: { trigger: ".contact-form", start: "top 82%", end: "top 32%", scrub: 0.8 },
-          },
-        );
+      /* =======================================
+         4.3 JOURNEY — CINEMATIC TIMELINE
+      ======================================= */
+
+      const journey = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".journey-grid",
+          start: "top 88%",
+          end: "bottom 25%",
+          scrub: 0.8,
+        },
       });
 
-      return () => motion.revert();
+
+      // Knowledge Enters From Left
+
+      journey.fromTo(
+        ".journey-column--knowledge",
+        {
+          x: -140,
+          autoAlpha: 0,
+          filter: "blur(12px)",
+        },
+        {
+          x: 0,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          ease: "power3.out",
+          duration: 0.8,
+        }
+      );
+
+
+      // Experience Enters From Right
+
+      journey.fromTo(
+        ".journey-column--experience",
+        {
+          x: 140,
+          autoAlpha: 0,
+          filter: "blur(12px)",
+        },
+        {
+          x: 0,
+          autoAlpha: 1,
+          filter: "blur(0px)",
+          ease: "power3.out",
+          duration: 0.8,
+        },
+        "<"
+      );
+
+
+      // Timeline Line Draws From Centre
+
+      journey.fromTo(
+        ".journey-line-fill",
+        {
+          scaleY: 0,
+          transformOrigin: "top center",
+        },
+        {
+          scaleY: 1,
+          ease: "none",
+          duration: 1.5,
+        },
+        0.2
+      );
+
+
+      // Left Point Moves to Centre
+
+      journey.fromTo(
+        ".journey-dot--left",
+        {
+          x: -100,
+          scale: 0.3,
+          autoAlpha: 0,
+        },
+        {
+          x: 0,
+          scale: 1.5,
+          autoAlpha: 1,
+          ease: "back.out(2)",
+          duration: 0.7,
+        },
+        0.3
+      );
+
+
+      // Right Point Moves to Centre
+
+      journey.fromTo(
+        ".journey-dot--right",
+        {
+          x: 100,
+          scale: 0.3,
+          autoAlpha: 0,
+        },
+        {
+          x: 0,
+          scale: 1.5,
+          autoAlpha: 1,
+          ease: "back.out(2)",
+          duration: 0.7,
+        },
+        "<"
+      );
+
+
+      // Points Settle Into Place
+
+      journey.to(
+        ".journey-dot--left, .journey-dot--right",
+        {
+          scale: 1,
+          duration: 0.25,
+          ease: "power2.out",
+        }
+      );
+
+
+      // Knowledge Items Reveal One by One
+
+      journey.fromTo(
+        ".skill-list li",
+        {
+          x: -45,
+          y: 20,
+          autoAlpha: 0,
+        },
+        {
+          x: 0,
+          y: 0,
+          autoAlpha: 1,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        0.8
+      );
+
+
+      // Experience Items Reveal One by One
+
+      journey.fromTo(
+        ".experience-entry",
+        {
+          x: 45,
+          y: 20,
+          autoAlpha: 0,
+        },
+        {
+          x: 0,
+          y: 0,
+          autoAlpha: 1,
+          stagger: 0.15,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        "<"
+      );
+
+
+      /* =======================================
+         4.4 PROJECT CARDS ANIMATION
+      ======================================= */
+
+      gsap.utils.toArray(".project-card").forEach((card, index) => {
+
+        gsap.fromTo(
+          card,
+          {
+            y: 100,
+            rotateX: 12,
+            scale: 0.88,
+            autoAlpha: 0,
+            filter: "blur(12px)",
+            transformPerspective: 1000,
+          },
+          {
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              end: "top 65%",
+              scrub: 0.6,
+            },
+          }
+        );
+
+      });
+
+
+      /* =======================================
+         4.5 BLOG CARDS ANIMATION
+      ======================================= */
+
+      gsap.utils.toArray(".blog-card").forEach((card, index) => {
+
+        gsap.fromTo(
+          card,
+          {
+            y: 100,
+            rotateX: -10,
+            scale: 0.88,
+            autoAlpha: 0,
+            filter: "blur(12px)",
+            transformPerspective: 1000,
+          },
+          {
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            autoAlpha: 1,
+            filter: "blur(0px)",
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              end: "top 65%",
+              scrub: 0.6,
+            },
+          }
+        );
+
+      });
+
+
+      /* =======================================
+         4.6 SKATING SECTION ANIMATION
+      ======================================= */
+
+      gsap.fromTo(
+        ".skating-copy, .skating-visual",
+        {
+          y: 28,
+          autoAlpha: 0,
+        },
+        {
+          y: 0,
+          autoAlpha: 1,
+          stagger: 0.12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".skating",
+            start: "top 76%",
+            end: "top 34%",
+            scrub: 0.8,
+          },
+        }
+      );
+
+
+      /* =======================================
+         4.7 CONTACT SECTION ANIMATION
+      ======================================= */
+
+      gsap.fromTo(
+        ".contact-form > *",
+        {
+          y: 20,
+          autoAlpha: 0,
+        },
+        {
+          y: 0,
+          autoAlpha: 1,
+          stagger: 0.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".contact-form",
+            start: "top 82%",
+            end: "top 32%",
+            scrub: 0.8,
+          },
+        }
+      );
+
+
+    }); // GSAP CONTEXT ENDS HERE
+
+
+    /* =========================================
+       5. SCROLLTRIGGER REFRESH
+    ========================================= */
+
+    const refreshFrame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
     });
+
+
+    /* =========================================
+       6. ACTIVE NAVIGATION
+    ========================================= */
 
     const observer = new IntersectionObserver(
       (entries) => {
+
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
+
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+
         });
+
       },
-      { rootMargin: "-35% 0px -55%", threshold: 0 },
+      {
+        rootMargin: "-35% 0px -55%",
+        threshold: 0,
+      }
     );
 
+
+    /* -----------------------------------------
+       OBSERVE NAVIGATION SECTIONS
+    ----------------------------------------- */
+
     navigation.forEach(({ id }) => {
+
+      // Home and About are controlled by GSAP ScrollTrigger
+
+      if (id === "home" || id === "about") return;
+
       const section = document.getElementById(id);
-      if (section) observer.observe(section);
+
+      if (section) {
+        observer.observe(section);
+      }
+
     });
 
+
+    /* =========================================
+       7. CLEANUP
+    ========================================= */
+
     return () => {
-      context.revert();
+
+      cancelAnimationFrame(refreshFrame);
+
+      ctx.revert();
+
       observer.disconnect();
+
     };
-  }, []);
+
+  }, [introComplete]);
+
+
+  /* =========================================
+     8. RENDER COMPONENTS
+  ========================================= */
 
   return (
     <>
+
+      {/* Intro Animation */}
+
+      {!introComplete && (
+        <IntroAnimation onComplete={handleIntroComplete} />
+      )}
+
+
+      {/* Main Portfolio */}
+
       <main className="site-shell">
+
+        {/* Navigation */}
+
         <Navbar activeSection={activeSection} />
-        <Hero />
-        <About />
+
+
+        {/* Home → About Sticky Transition */}
+
+        <div className="home-about-track">
+
+          <div className="home-about-stage">
+
+            <Hero />
+
+            <About />
+
+          </div>
+
+        </div>
+
+
+        {/* Main Portfolio Sections */}
+
         <Timeline />
+
         <Projects />
+
         <Blogs />
+
         <Skating />
+
         <Contact />
+
+
+        {/* Footer */}
+
         <Footer />
+
       </main>
+
     </>
   );
+
 }

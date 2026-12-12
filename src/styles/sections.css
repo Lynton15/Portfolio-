@@ -1,4 +1,12 @@
-.section-heading { max-width: 860px; }
+
+/* =========================================
+   1. COMMON SECTION HEADINGS
+========================================= */
+
+.section-heading {
+  max-width: 860px;
+}
+
 .section-heading h2,
 .knowledge-heading h2,
 .contact-heading h2 {
@@ -7,18 +15,83 @@
   letter-spacing: -0.045em;
 }
 
-.about { min-height: 100svh; background: var(--charcoal); }
-.about-grid { display: grid; grid-template-columns: 38% 62%; gap: 60px; margin-top: 90px; }
-.about-lead { margin: 0; max-width: 500px; font: 500 28px/1.45 var(--serif); color: var(--sand); }
-.about-columns { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(197,163,107,.32); }
-.about-columns article { min-height: 250px; padding: 24px 22px 0 0; border-right: 1px solid rgba(197,163,107,.18); }
-.about-columns article:last-child { border-right: 0; }
-.about-columns span { color: var(--gold); font-size: 10px; }
-.about-columns h3 { margin: 55px 0 12px; font: 500 22px var(--serif); }
-.about-columns p { color: var(--muted); font-size: 14px; line-height: 1.75; }
 
-.knowledge { background: #0d0d0d; }
-.knowledge-heading { text-align: center; }
+/* =========================================
+   2. ABOUT SECTION
+========================================= */
+
+.about {
+  min-height: 100svh;
+  background: var(--charcoal);
+}
+
+/* About Layout */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  gap: 60px;
+  margin-top: 90px;
+}
+
+/* About Introduction */
+
+.about-lead {
+  margin: 0;
+  max-width: 500px;
+  font: 500 28px/1.45 var(--serif);
+  color: var(--sand);
+}
+
+/* About Information Columns */
+
+.about-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(197,163,107,.32);
+}
+
+.about-columns article {
+  min-height: 250px;
+  padding: 24px 22px 0 0;
+  border-right: 1px solid rgba(197,163,107,.18);
+}
+
+.about-columns article:last-child {
+  border-right: 0;
+}
+
+.about-columns span {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.about-columns h3 {
+  margin: 55px 0 12px;
+  font: 500 22px var(--serif);
+}
+
+.about-columns p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+
+/* =========================================
+   3. KNOWLEDGE & JOURNEY SECTION
+========================================= */
+
+.knowledge {
+  background: #0d0d0d;
+}
+
+.knowledge-heading {
+  text-align: center;
+}
+
+/* Journey Grid */
+
 .journey-grid {
   position: relative;
   max-width: 1100px;
@@ -28,7 +101,25 @@
   border-top: 1px solid var(--gold);
   border-bottom: 1px solid rgba(197,163,107,.25);
 }
-.journey-column { position: relative; min-height: 390px; padding: 40px 50px; }
+
+/* Journey Columns */
+
+.journey-column {
+  position: relative;
+  min-height: 390px;
+  padding: 40px 50px;
+}
+
+.journey-column:first-child {
+  padding-right: 62px;
+}
+
+.journey-column:last-child {
+  padding-left: 62px;
+}
+
+/* Central Journey Track */
+
 .journey-track {
   position: absolute;
   z-index: 2;
@@ -39,7 +130,16 @@
   background: rgba(197,163,107,.2);
   pointer-events: none;
 }
-.journey-line-fill { position: absolute; inset: 0; background: var(--gold); transform: scaleY(0); }
+
+.journey-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleY(0);
+}
+
+/* Journey Timeline Dot */
+
 .journey-dot {
   position: absolute;
   top: 0;
@@ -51,23 +151,116 @@
   background: var(--sand);
   box-shadow: 0 0 12px rgba(197,163,107,.45);
 }
-.journey-column:first-child { padding-right: 62px; }
-.journey-column:last-child { padding-left: 62px; }
-.journey-label { margin: 0 0 36px; color: var(--gold); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
-.skill-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.skill-list li { padding-bottom: 12px; border-bottom: 1px solid rgba(214,197,167,.12); }
-.experience-entry { position: relative; padding: 0 0 30px 30px; border-left: 1px solid rgba(197,163,107,.35); }
-.experience-entry::before { content: ""; position: absolute; left: -4px; top: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-.experience-entry time { color: var(--gold); font-size: 9px; text-transform: uppercase; letter-spacing: .14em; }
-.experience-entry h3 { margin: 10px 0 8px; font: 500 20px var(--serif); }
-.experience-entry p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 
-.projects { background: var(--sand); color: var(--black); }
-.projects .eyebrow { color: #704f28; }
-.projects-heading { max-width: 900px; }
-.projects-heading h2 em { color: #704f28; }
-.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 70px; }
-.project-card { min-width: 0; }
+/* Journey Labels */
+
+.journey-label {
+  margin: 0 0 36px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================
+   4. SKILLS LIST
+========================================= */
+
+.skill-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(214,197,167,.12);
+}
+
+
+/* =========================================
+   5. EXPERIENCE TIMELINE
+========================================= */
+
+.experience-entry {
+  position: relative;
+  padding: 0 0 30px 30px;
+  border-left: 1px solid rgba(197,163,107,.35);
+}
+
+.experience-entry::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.experience-entry time {
+  color: var(--gold);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+.experience-entry h3 {
+  margin: 10px 0 8px;
+  font: 500 20px var(--serif);
+}
+
+.experience-entry p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   6. PROJECTS SECTION
+========================================= */
+
+.projects {
+  background: var(--sand);
+  color: var(--black);
+}
+
+.projects .eyebrow {
+  color: #704f28;
+}
+
+.projects-heading {
+  max-width: 900px;
+}
+
+.projects-heading h2 em {
+  color: #704f28;
+}
+
+/* Projects Grid */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 70px;
+}
+
+/* Project Cards */
+
+.project-card {
+  min-width: 0;
+}
+
+/* Project Images */
+
 .project-image {
   position: relative;
   aspect-ratio: 4/5;
@@ -75,27 +268,152 @@
   overflow: hidden;
   background: linear-gradient(145deg, #1b1b1b 0 58%, #8d7657 58% 59%, #252525 59%);
 }
-.project-image--2 { background: linear-gradient(160deg, #c2b28d, #555 55%, #171717 56%); }
-.project-image--3 { background: linear-gradient(135deg, #252525 0 45%, #9a8668 45% 47%, #111 47%); }
-.project-image span { position: absolute; right: 16px; bottom: 12px; font-size: 10px; }
-.card-category { color: #704f28; font-size: 10px; text-transform: uppercase; letter-spacing: .15em; }
-.project-card h3, .blog-card h3 { margin: 10px 0; font: 500 28px var(--serif); }
-.project-card > p:not(.card-category), .blog-card p { color: #4f4a42; font-size: 14px; line-height: 1.7; }
-.technology-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
-.technology-list span { padding: 6px 9px; border: 1px solid rgba(17,17,17,.25); font-size: 9px; }
-.project-link { display: inline-block; margin-top: 8px; border-bottom: 1px solid currentColor; font-size: 12px; }
 
-.blog { background: var(--black); }
-.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 70px; }
-.blog-cover { aspect-ratio: 16/11; margin-bottom: 22px; display: flex; align-items: flex-end; padding: 18px; background: #1b1b1b; border: 1px solid rgba(214,197,167,.16); }
-.blog-cover--2 { background: linear-gradient(145deg, #252525 50%, #6f6049 50%); }
-.blog-cover--3 { background: linear-gradient(20deg, #111 35%, #3b362f 35% 62%, #181818 62%); }
-.blog-cover span { color: var(--gold); font-size: 9px; letter-spacing: .16em; }
-.blog-card time { color: var(--gold); font-size: 9px; text-transform: uppercase; letter-spacing: .13em; }
+.project-image--2 {
+  background: linear-gradient(160deg, #c2b28d, #555 55%, #171717 56%);
+}
 
-.skating { min-height: 88svh; display: grid; grid-template-columns: 42% 58%; align-items: center; padding-right: 0; background: #101010; }
-.skating-copy h2 { margin: 0; font: 500 clamp(58px, 7vw, 100px)/.9 var(--display); letter-spacing: -.05em; }
-.skating-copy > p:last-child { max-width: 430px; margin-top: 35px; color: var(--muted); line-height: 1.8; }
+.project-image--3 {
+  background: linear-gradient(135deg, #252525 0 45%, #9a8668 45% 47%, #111 47%);
+}
+
+.project-image span {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font-size: 10px;
+}
+
+/* Project Typography */
+
+.card-category {
+  color: #704f28;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+
+.project-card h3,
+.blog-card h3 {
+  margin: 10px 0;
+  font: 500 28px var(--serif);
+}
+
+.project-card > p:not(.card-category),
+.blog-card p {
+  color: #4f4a42;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Technologies */
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.technology-list span {
+  padding: 6px 9px;
+  border: 1px solid rgba(17,17,17,.25);
+  font-size: 9px;
+}
+
+/* Project Links */
+
+.project-link {
+  display: inline-block;
+  margin-top: 8px;
+  border-bottom: 1px solid currentColor;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   7. BLOG SECTION
+========================================= */
+
+.blog {
+  background: var(--black);
+}
+
+/* Blog Grid */
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 70px;
+}
+
+/* Blog Cover Images */
+
+.blog-cover {
+  aspect-ratio: 16/11;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  background: #1b1b1b;
+  border: 1px solid rgba(214,197,167,.16);
+}
+
+.blog-cover--2 {
+  background: linear-gradient(145deg, #252525 50%, #6f6049 50%);
+}
+
+.blog-cover--3 {
+  background: linear-gradient(20deg, #111 35%, #3b362f 35% 62%, #181818 62%);
+}
+
+.blog-cover span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+/* Blog Date */
+
+.blog-card time {
+  color: var(--gold);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+
+
+/* =========================================
+   8. SKATING / SPORTS SECTION
+========================================= */
+
+.skating {
+  min-height: 88svh;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  padding-right: 0;
+  background: #101010;
+}
+
+/* Skating Text */
+
+.skating-copy h2 {
+  margin: 0;
+  font: 500 clamp(58px, 7vw, 100px)/.9 var(--display);
+  letter-spacing: -.05em;
+}
+
+.skating-copy > p:last-child {
+  max-width: 430px;
+  margin-top: 35px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Skating Visual */
+
 .skating-visual {
   height: 72svh;
   display: grid;
@@ -105,16 +423,74 @@
   border: 1px solid rgba(214,197,167,.12);
   border-right: 0;
 }
-.skating-visual span { color: var(--muted); font-size: 9px; letter-spacing: .18em; }
 
-.contact { display: grid; grid-template-columns: 44% 56%; align-items: start; background: var(--charcoal); border-bottom: 1px solid rgba(197,163,107,.18); }
-.contact-heading { max-width: 520px; }
-.contact-heading h2 { font-size: clamp(48px, 5.5vw, 76px); }
-.contact-heading > p:last-child { max-width: 420px; margin-top: 32px; color: var(--muted); line-height: 1.8; }
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 38px; border: 1px solid rgba(197,163,107,.28); background: #0d0d0d; }
-.contact-form label { display: grid; gap: 10px; color: var(--muted); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
-.contact-form label:nth-child(3), .contact-form label:nth-child(4) { grid-column: 1 / -1; }
-.contact-form input, .contact-form textarea {
+.skating-visual span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+
+
+/* =========================================
+   9. CONTACT SECTION
+========================================= */
+
+.contact {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: start;
+  background: var(--charcoal);
+  border-bottom: 1px solid rgba(197,163,107,.18);
+}
+
+/* Contact Heading */
+
+.contact-heading {
+  max-width: 520px;
+}
+
+.contact-heading h2 {
+  font-size: clamp(48px, 5.5vw, 76px);
+}
+
+.contact-heading > p:last-child {
+  max-width: 420px;
+  margin-top: 32px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Contact Form Layout */
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 38px;
+  border: 1px solid rgba(197,163,107,.28);
+  background: #0d0d0d;
+}
+
+/* Form Labels */
+
+.contact-form label {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.contact-form label:nth-child(3),
+.contact-form label:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+/* Form Inputs */
+
+.contact-form input,
+.contact-form textarea {
   width: 100%;
   border: 0;
   border-bottom: 1px solid rgba(214,197,167,.22);
@@ -125,22 +501,280 @@
   color: var(--ivory);
   resize: vertical;
 }
-.contact-form input:focus, .contact-form textarea:focus { border-bottom-color: var(--gold); }
-.contact-form button { justify-self: start; margin-top: 8px; padding: 13px 18px; border: 1px solid var(--gold); background: transparent; cursor: pointer; }
-.contact-form button span { margin-left: 20px; color: var(--gold); }
-.form-status { grid-column: 1 / -1; min-height: 18px; margin: 0; color: var(--sand); font-size: 12px; }
+
+/* Input Focus */
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-bottom-color: var(--gold);
+}
+
+/* Submit Button */
+
+.contact-form button {
+  justify-self: start;
+  margin-top: 8px;
+  padding: 13px 18px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  cursor: pointer;
+}
+
+.contact-form button span {
+  margin-left: 20px;
+  color: var(--gold);
+}
+
+/* Form Status Message */
+
+.form-status {
+  grid-column: 1 / -1;
+  min-height: 18px;
+  margin: 0;
+  color: var(--sand);
+  font-size: 12px;
+}
+
+
+/* =========================================
+   10. FOOTER SECTION
+========================================= */
 
 .footer {
-  min-height: 180px;
+  position: relative;
+  min-height: 190px;
   display: grid;
-  grid-template-columns: 90px 1fr auto 180px;
+  grid-template-columns: 90px 1fr auto 190px;
   align-items: center;
   gap: 30px;
   padding: 40px clamp(24px, 7vw, 110px);
+  padding-right: clamp(24px, 7vw, 110px);
   background: var(--black);
   color: var(--muted);
   font-size: 11px;
 }
-.ly-mark--footer { color: var(--ivory); font-size: 34px; }
-.footer-links { display: flex; gap: 22px; }
-.footer-links a:hover { color: var(--sand); }
+
+/* Footer Logo */
+
+.ly-mark--footer {
+  color: var(--ivory);
+  font-size: 34px;
+}
+
+/* Footer Navigation */
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+}
+
+.footer-links a {
+  transition: color .3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--sand);
+}
+
+
+/* =========================================
+   11. HOME → ABOUT STICKY TRANSITION
+========================================= */
+
+/* Scroll Track */
+
+.home-about-track {
+  position: relative;
+  height: 380vh;
+  background: var(--black);
+}
+
+/* Sticky Animation Stage */
+
+.home-about-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black);
+}
+
+/* Home Opening Screen */
+
+.home-about-stage > .hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  z-index: 2;
+  background: var(--black);
+}
+
+/* About Section Behind Home */
+
+.home-about-stage > .about {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 100px;
+  padding-bottom: 70px;
+  visibility: hidden;
+  opacity: 0;
+  background: var(--charcoal);
+}
+
+/* About Content Positioning */
+
+.home-about-stage .about-grid {
+  margin-top: 65px;
+}
+
+
+/* =========================================
+   12. SCROLL ANIMATION ENHANCEMENTS
+========================================= */
+
+/* Home and About Animation Performance */
+
+.home-about-stage .hero-copy,
+.home-about-stage .hero-portrait,
+.home-about-stage .about,
+.home-about-stage .about .section-heading,
+.home-about-stage .about-grid {
+  will-change: transform, opacity;
+}
+
+/* About Content Animation */
+
+.home-about-stage .about .section-heading,
+.home-about-stage .about .about-lead,
+.home-about-stage .about .about-columns article {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Project and Blog Card Animations */
+
+.project-card,
+.blog-card {
+  will-change: transform, opacity;
+}
+
+
+/* =========================================
+   13. JOURNEY TIMELINE ANIMATIONS
+========================================= */
+
+/* Central Timeline */
+
+.journey-grid {
+  position: relative;
+}
+
+.journey-line-fill {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Animated Timeline Dots */
+
+.journey-dot--left,
+.journey-dot--right {
+  position: relative;
+  z-index: 3;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow:
+    0 0 12px rgba(197, 163, 107, 0.7),
+    0 0 30px rgba(197, 163, 107, 0.35);
+  will-change: transform, opacity;
+}
+
+/* Journey Content Animation */
+
+.journey-column--knowledge,
+.journey-column--experience,
+.skill-list li,
+.experience-entry {
+  will-change: transform, opacity;
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+/* -----------------------------------------
+   TABLETS AND SMALL LAPTOPS
+   Maximum width: 900px
+----------------------------------------- */
+
+@media (max-width: 900px) {
+
+  /* About Section */
+
+  .home-about-stage > .about {
+    padding-top: 90px;
+    padding-bottom: 40px;
+    overflow-y: auto;
+  }
+
+  .home-about-stage .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin-top: 40px;
+  }
+
+  .home-about-stage .about-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* -----------------------------------------
+   MOBILE DEVICES
+   Maximum width: 600px
+----------------------------------------- */
+
+@media (max-width: 600px) {
+
+  /* Home → About Scroll Transition */
+
+  .home-about-track {
+    height: 320vh;
+  }
+
+  /* About Section */
+
+  .home-about-stage > .about {
+    justify-content: flex-start;
+    padding-top: 110px;
+  }
+
+  /* About Columns */
+
+  .home-about-stage .about-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .home-about-stage .about-columns article {
+    min-height: auto;
+    padding: 18px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(197, 163, 107, .18);
+  }
+
+  .home-about-stage .about-columns h3 {
+    margin: 18px 0 10px;
+  }
+}

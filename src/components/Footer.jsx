@@ -9,6 +9,8 @@ export default function Footer() {
         <span>Email — add address</span>
       </div>
       <p>© 2026 Lynton Oreb</p>
+     
     </footer>
+    
   );
 }

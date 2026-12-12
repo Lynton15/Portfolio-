@@ -1,0 +1,158 @@
+
+/* =========================================
+   1. INTRO SCREEN CONTAINER
+========================================= */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.intro-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #080808;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   2. SPLIT SCREEN LAYERS
+========================================= */
+
+.intro-half {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: transparent;
+  will-change: transform, clip-path;
+}
+
+.intro-half--left {
+  clip-path: none;
+}
+
+.intro-half--right {
+  clip-path: none;
+}
+
+
+/* =========================================
+   3. DIAGONAL ANIMATION FLOW
+========================================= */
+
+.intro-flow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180vmax;
+
+  transform: translate(-50%, -50%) rotate(35deg);
+  transform-origin: center;
+
+  display: flex;
+  flex-direction: column;
+
+  will-change: transform;
+}
+
+
+/* =========================================
+   4. ANIMATED COLOUR STRIPS
+========================================= */
+
+.intro-band {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  height: 12vmax;
+  will-change: transform;
+}
+
+/* Individual Strip Colours */
+
+.intro-band--black {
+  background: #080808;
+}
+
+.intro-band--gold {
+  background: #C5A36B;
+}
+
+.intro-band--sand {
+  background: #D6C5A7;
+}
+
+
+/* =========================================
+   5. SKIP BUTTON
+========================================= */
+
+.intro-skip {
+  position: absolute;
+  z-index: 10;
+  top: 38px;
+  right: 50px;
+
+  padding: 12px 18px;
+
+  border: 1px solid rgba(214, 197, 167, 0.4);
+  background: transparent;
+
+  color: #EEE7DC;
+
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition: 0.3s ease;
+}
+
+/* Skip Button Arrow */
+
+.intro-skip span {
+  margin-left: 10px;
+  color: #C5A36B;
+}
+
+/* Skip Button Hover */
+
+.intro-skip:hover {
+  background: #D6C5A7;
+  color: #080808;
+}
+
+
+/* =========================================
+   6. RESPONSIVE DESIGN
+========================================= */
+
+/* Mobile Devices */
+
+@media (max-width: 700px) {
+
+  /* Animated Strips */
+
+  .intro-band {
+    height: 13vmax;
+  }
+
+  /* Skip Button */
+
+  .intro-skip {
+    top: 22px;
+    right: 20px;
+    font-size: 9px;
+    padding: 10px 13px;
+  }
+}

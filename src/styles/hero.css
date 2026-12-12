@@ -1,4 +1,10 @@
+
+/* =========================================
+   1. HERO SECTION LAYOUT
+========================================= */
+
 .hero {
+  position: relative;
   overflow: hidden;
   z-index: 1;
   min-height: 100svh;
@@ -8,26 +14,47 @@
   padding-top: 100px;
   background: transparent;
 }
+
 .hero-backdrop {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8,8,8,.96) 0%, rgba(8,8,8,.68) 48%, rgba(8,8,8,.12) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 8, .96) 0%,
+    rgba(8, 8, 8, .68) 48%,
+    rgba(8, 8, 8, .12) 100%
+  );
 }
-.hero-copy { position: relative; z-index: 3; max-width: 680px; }
-.hero-kicker, .eyebrow {
+
+
+/* =========================================
+   2. HERO TEXT CONTENT
+========================================= */
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  will-change: transform, opacity;
+}
+
+.hero-kicker,
+.eyebrow {
   margin: 0 0 24px;
   color: var(--gold);
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
+
 .hero-title {
   max-width: 670px;
   margin: 0;
   font: 500 clamp(70px, 8vw, 126px)/0.86 var(--display);
   letter-spacing: -0.055em;
 }
+
 .hero-title em,
 .section-heading h2 em,
 .skating-copy h2 em,
@@ -36,46 +63,295 @@
   font-family: var(--serif);
   font-weight: 500;
 }
-.hero-subtitle { margin: 32px 0 26px; color: var(--muted); font-size: clamp(16px, 1.5vw, 21px); }
-.hero-link { display: inline-flex; gap: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--gold); font-size: 13px; }
-.hero-link span { color: var(--gold); }
+
+.hero-subtitle {
+  margin: 32px 0 26px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+
+.hero-link {
+  display: inline-flex;
+  gap: 28px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 13px;
+}
+
+.hero-link span {
+  color: var(--gold);
+}
+
+
+/* =========================================
+   3. HERO PROFILE FRAME
+========================================= */
+
 .hero-portrait {
   position: absolute;
   z-index: 1;
-  right: clamp(24px, 5vw, 90px);
-  bottom: 0;
-  width: min(48vw, 690px);
-  height: 82%;
+
+  right: clamp(35px, 8vw, 120px);
+  bottom: 7%;
+
+  width: min(40vw, 500px);
+  height: 78%;
+
   margin: 0;
-  overflow: hidden;
+  overflow: visible;
+
+  will-change: transform, opacity;
 }
-.hero-portrait::after {
+
+
+/* =========================================
+   4. PROFILE DECORATIVE BACKPLATE
+========================================= */
+
+.portrait-backplate {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  transform: translate(-24px, 24px);
+}
+
+
+/* Left-side Colour Strips */
+
+.portrait-strip {
+  position: absolute;
+  left: 0;
+  width: 24px;
+}
+
+.portrait-strip--black {
+  top: 5%;
+  height: 32%;
+  background: var(--black);
+}
+
+.portrait-strip--sand {
+  top: 37%;
+  height: 33%;
+  background: var(--sand);
+}
+
+.portrait-strip--gold {
+  top: 70%;
+  bottom: 0;
+  background: var(--gold);
+}
+
+
+/* Bottom Gold Edge */
+
+.portrait-backplate::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 24px;
+
+  background: var(--gold);
+  transform: translateY(24px);
+}
+
+
+/* =========================================
+   5. PROFILE IMAGE FRAME
+========================================= */
+
+.portrait-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  overflow: hidden;
+  background: var(--sand);
+}
+
+
+/* Profile Image */
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 20%;
+
+  filter: saturate(.7) contrast(1.03);
+}
+
+
+/* Image Shading Overlay */
+
+.portrait-frame::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(8,8,8,.5), transparent 28%), linear-gradient(0deg, rgba(8,8,8,.28), transparent 30%);
-}
-.hero-image { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: saturate(.7) contrast(1.03); }
 
-.intro { position: absolute; z-index: 8; inset: 0; overflow: hidden; pointer-events: none; }
-.intro-pop { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; }
-.intro-strip { position: absolute; width: 80vw; height: 18vh; transform: rotate(-28deg); }
-.intro-strip--black { background: #080808; }
-.intro-strip--sand { background: var(--sand); transform: translate(55px, 30px) rotate(-28deg); }
-.intro-strip--gold { background: var(--gold); transform: translate(105px, 60px) rotate(-28deg); }
-.intro-curtain { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50.5%; background: var(--black); }
-.intro-curtain--left { left: 0; }
-.intro-curtain--right { right: 0; }
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, .18),
+      transparent 28%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 8, 8, .20),
+      transparent 30%
+    );
+}
+
+
+/* =========================================
+   6. INTRO ANIMATION
+========================================= */
+
+.intro {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+/* Intro Center Animation */
+
+.intro-pop {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+
+/* Animated Colour Strips */
+
+.intro-strip {
+  position: absolute;
+  width: 80vw;
+  height: 18vh;
+
+  transform: rotate(-28deg);
+}
+
+.intro-strip--black {
+  background: #080808;
+}
+
+.intro-strip--sand {
+  background: var(--sand);
+  transform: translate(55px, 30px) rotate(-28deg);
+}
+
+.intro-strip--gold {
+  background: var(--gold);
+  transform: translate(105px, 60px) rotate(-28deg);
+}
+
+
+/* Split Curtains */
+
+.intro-curtain {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+
+  width: 50.5%;
+  background: var(--black);
+}
+
+.intro-curtain--left {
+  left: 0;
+}
+
+.intro-curtain--right {
+  right: 0;
+}
+
+
+/* Intro Scroll Indicator */
+
 .intro-scroll-cue {
   position: absolute;
   z-index: 4;
   bottom: 28px;
   left: 50%;
+
   margin: 0;
   transform: translateX(-50%);
+
   color: var(--muted);
   font-size: 9px;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-.intro-scroll-cue span { margin-left: 9px; color: var(--gold); }
+
+.intro-scroll-cue span {
+  margin-left: 9px;
+  color: var(--gold);
+}
+
+
+/* =========================================
+   7. RESPONSIVE DESIGN
+========================================= */
+
+/* Mobile Devices */
+
+@media (max-width: 700px) {
+
+  /* Hero Layout */
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  /* Profile Frame */
+
+  .hero-portrait {
+    width: 68vw;
+    height: 48%;
+
+    right: 12%;
+    bottom: 5%;
+  }
+
+  .portrait-backplate {
+    transform: translate(-14px, 14px);
+  }
+
+  /* Decorative Strips */
+
+  .portrait-strip {
+    width: 14px;
+  }
+
+  .portrait-backplate::after {
+    height: 14px;
+    transform: translateY(14px);
+  }
+
+  /* Hero Typography */
+
+  .hero-title {
+    font-size: clamp(52px, 12vw, 76px);
+  }
+}
