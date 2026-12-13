@@ -20,10 +20,6 @@ import Skating from "./components/Skating";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-// Data
-import { navigation } from "./data/portfolioData";
-
-
 /* =========================================
    2. GSAP PLUGIN REGISTRATION
 ========================================= */
@@ -109,7 +105,7 @@ export default function App() {
             trigger: track,
             start: "top top",
             end: "bottom bottom",
-            scrub: true,
+            scrub: 0.04,
             invalidateOnRefresh: true,
           },
         });
@@ -282,7 +278,7 @@ export default function App() {
                 trigger: element,
                 start: "top 88%",
                 end: "top 72%",
-                scrub: true,
+                scrub: 0.04,
               },
             }
           );
@@ -299,7 +295,7 @@ export default function App() {
           trigger: ".journey-grid",
           start: "top 88%",
           end: "bottom 72%",
-          scrub: true,
+          scrub: 0.04,
         },
       });
 
@@ -481,7 +477,7 @@ export default function App() {
               trigger: card,
               start: "top 92%",
               end: "top 78%",
-              scrub: true,
+              scrub: 0.04,
             },
           }
         );
@@ -516,7 +512,7 @@ export default function App() {
               trigger: card,
               start: "top 92%",
               end: "top 78%",
-              scrub: true,
+              scrub: 0.04,
             },
           }
         );
@@ -543,7 +539,7 @@ export default function App() {
             trigger: ".skating",
             start: "top 76%",
             end: "top 52%",
-            scrub: true,
+            scrub: 0.04,
           },
         }
       );
@@ -568,7 +564,7 @@ export default function App() {
             trigger: ".contact-form",
             start: "top 82%",
             end: "top 52%",
-            scrub: true,
+            scrub: 0.04,
           },
         }
       );
@@ -590,42 +586,63 @@ export default function App() {
        6. ACTIVE NAVIGATION
     ========================================= */
 
-    const observer = new IntersectionObserver(
-      (entries) => {
+    let activeUpdateFrame = 0;
 
-        entries.forEach((entry) => {
+    const updateActiveSection = () => {
+      activeUpdateFrame = 0;
 
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+      const track = document.querySelector(".home-about-track");
+      const navbar = document.querySelector(".main-nav");
+      const marker =
+        (navbar?.getBoundingClientRect().bottom || 82) +
+        window.innerHeight * 0.28;
 
-        });
+      if (track) {
+        const trackTop =
+          track.getBoundingClientRect().top + window.scrollY;
+        const trackEnd =
+          trackTop + Math.max(0, track.offsetHeight - window.innerHeight);
+        const trackProgress =
+          trackEnd > trackTop
+            ? (window.scrollY - trackTop) / (trackEnd - trackTop)
+            : 0;
 
-      },
-      {
-        rootMargin: "-35% 0px -55%",
-        threshold: 0,
+        if (window.scrollY < trackTop + (trackEnd - trackTop) * 0.38) {
+          setActiveSection("home");
+          return;
+        }
+
+        if (window.scrollY < trackEnd - 24) {
+          setActiveSection("about");
+          return;
+        }
+
+        if (trackProgress < 0.38) {
+          setActiveSection("home");
+          return;
+        }
       }
-    );
 
+      let nextSection = "about";
 
-    /* -----------------------------------------
-       OBSERVE NAVIGATION SECTIONS
-    ----------------------------------------- */
+      ["projects", "blog", "contact"].forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= marker) {
+          nextSection = id;
+        }
+      });
 
-    navigation.forEach(({ id }) => {
+      setActiveSection(nextSection);
+    };
 
-      // Home and About are controlled by GSAP ScrollTrigger
+    const scheduleActiveUpdate = () => {
+      if (activeUpdateFrame) return;
+      activeUpdateFrame = requestAnimationFrame(updateActiveSection);
+    };
 
-      if (id === "home" || id === "about") return;
-
-      const section = document.getElementById(id);
-
-      if (section) {
-        observer.observe(section);
-      }
-
-    });
+    window.addEventListener("scroll", scheduleActiveUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveUpdate);
+    updateActiveSection();
 
 
     /* =========================================
@@ -635,10 +652,12 @@ export default function App() {
     return () => {
 
       cancelAnimationFrame(refreshFrame);
+      cancelAnimationFrame(activeUpdateFrame);
 
       ctx.revert();
 
-      observer.disconnect();
+      window.removeEventListener("scroll", scheduleActiveUpdate);
+      window.removeEventListener("resize", scheduleActiveUpdate);
 
     };
 

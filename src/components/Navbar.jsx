@@ -4,23 +4,37 @@ import { navigation } from "../data/portfolioData";
 export default function Navbar({ activeSection }) {
 
   function handleNavigation(event, id) {
-    if (id !== "home" && id !== "about") return;
-
     event.preventDefault();
 
-    const track = document.querySelector(".home-about-track");
+    let targetScroll = 0;
+    const navbar = document.querySelector(".main-nav");
+    const navbarOffset = navbar
+      ? navbar.getBoundingClientRect().bottom + 18
+      : 100;
 
-    if (!track) return;
-
-    const trackTop =
-      track.getBoundingClientRect().top + window.scrollY;
-
-    const maxScroll = track.offsetHeight - window.innerHeight;
-
-    const targetScroll =
-      id === "home"
-        ? trackTop
-        : trackTop + maxScroll * 0.48;
+    if (id === "home") {
+      const track = document.querySelector(".home-about-track");
+      targetScroll = track
+        ? track.getBoundingClientRect().top + window.scrollY
+        : 0;
+    } else if (id === "about") {
+      const track = document.querySelector(".home-about-track");
+      if (track) {
+        const trackTop =
+          track.getBoundingClientRect().top + window.scrollY;
+        targetScroll =
+          trackTop +
+          Math.max(0, track.offsetHeight - window.innerHeight);
+      }
+    } else {
+      const section = document.getElementById(id);
+      if (section) {
+        targetScroll =
+          section.getBoundingClientRect().top +
+          window.scrollY -
+          navbarOffset;
+      }
+    }
 
     window.scrollTo({
       top: targetScroll,

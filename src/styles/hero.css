@@ -182,7 +182,9 @@
   height: 100%;
 
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 38%;
+  transform: scale(1.2);
+  transform-origin: 50% 38%;
 
   filter: saturate(.7) contrast(1.03);
 }

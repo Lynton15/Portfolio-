@@ -3,7 +3,7 @@ export const navigation = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "blog", label: "Blogs" },
-  { id: "skating", label: "Skating" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const projects = [

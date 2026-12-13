@@ -103,6 +103,11 @@
     padding: 76px 18px;
   }
 
+  .hero-image {
+    object-position: 44% 30%;
+    transform-origin: 44% 30%;
+  }
+
   /* Navigation */
   .main-nav {
     top: 8px;
@@ -141,6 +146,7 @@
 
   .hero-copy {
     align-self: end;
+    max-width: 70%;
   }
 
   .hero-title {
@@ -153,10 +159,11 @@
   }
 
   .hero-portrait {
-    width: 78%;
-    height: 56%;
-    right: -18%;
-    opacity: .62;
+    width: 68%;
+    height: 48%;
+    right: -2%;
+    bottom: 4%;
+    opacity: .78;
   }
 
   /* Section Headings */
