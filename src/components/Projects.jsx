@@ -17,6 +17,7 @@ export default function Projects() {
             key={project.title}
           >
             <div className={`project-image project-image--${index + 1}`}>
+              <img src={project.image} alt={`${project.title} preview`} />
               <span>0{index + 1}</span>
             </div>
 
@@ -32,9 +33,14 @@ export default function Projects() {
               ))}
             </div>
 
-            <span className="project-link">
-              Project link to add →
-            </span>
+            <a
+              className="project-link"
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View project on GitHub →
+            </a>
           </article>
         ))}
       </div>

@@ -8,22 +8,28 @@ export const navigation = [
 
 export const projects = [
   {
-    title: "Pocket Pilot AI",
-    category: "Personal finance",
-    description: "A finance-tracking application for transaction records, summaries, and a clear dashboard.",
-    technologies: ["React", "Flask", "SQLite"],
+    title: "Blockchain",
+    category: "Distributed systems",
+    description: "A Python blockchain project exploring distributed ledger concepts, blocks, and transaction records.",
+    technologies: ["Python"],
+    link: "https://github.com/Lynton15/blockchain",
+    image: "/previews/blockchain-preview.png",
   },
   {
-    title: "Memories+",
-    category: "Personal website",
-    description: "A memory-led website concept with an intimate, cinematic visual direction.",
-    technologies: ["React", "CSS"],
+    title: "Trust Firewall",
+    category: "Cybersecurity",
+    description: "A trust-based firewall project for evaluating network access and protecting against suspicious activity.",
+    technologies: ["Python", "Security"],
+    link: "https://github.com/manjushri13/TrustFirewall",
+    image: "/previews/trust-firewall-preview.png",
   },
   {
-    title: "CCTV System",
-    category: "Home monitoring",
-    description: "An evolving monitoring setup exploring camera streams, motion detection, and alerts.",
-    technologies: ["Linux", "Python"],
+    title: "Scavenger Hunt",
+    category: "Interactive game",
+    description: "An HTML mystery experience where players solve clues and crack the code to find the killer.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    link: "https://github.com/Lynton15/Scavenger-Hunt",
+    image: "/previews/scavenger-hunt-preview.png",
   },
 ];
 
