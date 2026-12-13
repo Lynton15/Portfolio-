@@ -587,7 +587,7 @@
 
 .home-about-track {
   position: relative;
-  height: 380vh;
+  height: 220vh;
   background: var(--black);
 }
 
@@ -726,7 +726,7 @@
   .home-about-stage > .about {
     padding-top: 90px;
     padding-bottom: 40px;
-    overflow-y: auto;
+    overflow-y: hidden;
   }
 
   .home-about-stage .about-grid {
@@ -751,7 +751,7 @@
   /* Home → About Scroll Transition */
 
   .home-about-track {
-    height: 320vh;
+    height: 200vh;
   }
 
   /* About Section */

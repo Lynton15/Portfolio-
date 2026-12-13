@@ -109,7 +109,7 @@ export default function App() {
             trigger: track,
             start: "top top",
             end: "bottom bottom",
-            scrub: 1,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         });
@@ -262,7 +262,9 @@ export default function App() {
         .toArray(".reveal:not(.journey-column)")
         .filter(
           (element) =>
-            !element.closest(".home-about-stage .about")
+            !element.closest(".home-about-stage .about") &&
+            !element.closest(".project-card") &&
+            !element.closest(".blog-card")
         )
         .forEach((element) => {
 
@@ -279,8 +281,8 @@ export default function App() {
               scrollTrigger: {
                 trigger: element,
                 start: "top 88%",
-                end: "top 57%",
-                scrub: 0.7,
+                end: "top 72%",
+                scrub: true,
               },
             }
           );
@@ -296,8 +298,8 @@ export default function App() {
         scrollTrigger: {
           trigger: ".journey-grid",
           start: "top 88%",
-          end: "bottom 25%",
-          scrub: 0.8,
+          end: "bottom 60%",
+          scrub: true,
         },
       });
 
@@ -478,8 +480,8 @@ export default function App() {
             scrollTrigger: {
               trigger: card,
               start: "top 92%",
-              end: "top 65%",
-              scrub: 0.6,
+              end: "top 72%",
+              scrub: true,
             },
           }
         );
@@ -513,8 +515,8 @@ export default function App() {
             scrollTrigger: {
               trigger: card,
               start: "top 92%",
-              end: "top 65%",
-              scrub: 0.6,
+              end: "top 72%",
+              scrub: true,
             },
           }
         );
@@ -540,8 +542,8 @@ export default function App() {
           scrollTrigger: {
             trigger: ".skating",
             start: "top 76%",
-            end: "top 34%",
-            scrub: 0.8,
+            end: "top 52%",
+            scrub: true,
           },
         }
       );
@@ -565,8 +567,8 @@ export default function App() {
           scrollTrigger: {
             trigger: ".contact-form",
             start: "top 82%",
-            end: "top 32%",
-            scrub: 0.8,
+            end: "top 52%",
+            scrub: true,
           },
         }
       );
