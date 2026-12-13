@@ -587,7 +587,7 @@
 
 .home-about-track {
   position: relative;
-  height: 220vh;
+  height: 150vh;
   background: var(--black);
 }
 
@@ -751,7 +751,7 @@
   /* Home → About Scroll Transition */
 
   .home-about-track {
-    height: 200vh;
+    height: 150vh;
   }
 
   /* About Section */

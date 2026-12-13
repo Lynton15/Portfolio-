@@ -298,7 +298,7 @@ export default function App() {
         scrollTrigger: {
           trigger: ".journey-grid",
           start: "top 88%",
-          end: "bottom 60%",
+          end: "bottom 72%",
           scrub: true,
         },
       });
@@ -458,7 +458,7 @@ export default function App() {
          4.4 PROJECT CARDS ANIMATION
       ======================================= */
 
-      gsap.utils.toArray(".project-card").forEach((card, index) => {
+      gsap.utils.toArray(".project-card").forEach((card) => {
 
         gsap.fromTo(
           card,
@@ -480,7 +480,7 @@ export default function App() {
             scrollTrigger: {
               trigger: card,
               start: "top 92%",
-              end: "top 72%",
+              end: "top 78%",
               scrub: true,
             },
           }
@@ -493,7 +493,7 @@ export default function App() {
          4.5 BLOG CARDS ANIMATION
       ======================================= */
 
-      gsap.utils.toArray(".blog-card").forEach((card, index) => {
+      gsap.utils.toArray(".blog-card").forEach((card) => {
 
         gsap.fromTo(
           card,
@@ -515,7 +515,7 @@ export default function App() {
             scrollTrigger: {
               trigger: card,
               start: "top 92%",
-              end: "top 72%",
+              end: "top 78%",
               scrub: true,
             },
           }
