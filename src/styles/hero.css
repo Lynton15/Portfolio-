@@ -324,16 +324,31 @@
 
   .hero {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: start;
+    align-items: start;
+    min-height: max(760px, 100svh);
+    height: auto;
+    padding: 125px 18px 40px;
+    overflow: hidden;
+  }
+
+  .hero-copy {
+    max-width: 92%;
   }
 
   /* Profile Frame */
 
   .hero-portrait {
-    width: 68vw;
-    height: 48%;
-
-    right: 12%;
-    bottom: 5%;
+    position: relative;
+    grid-row: 2;
+    justify-self: end;
+    width: min(78vw, 390px);
+    height: min(48svh, 420px);
+    right: auto;
+    bottom: auto;
+    margin-top: 28px;
+    opacity: 1;
   }
 
   .portrait-backplate {

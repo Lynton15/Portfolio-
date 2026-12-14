@@ -140,13 +140,15 @@
   /* Hero Section */
   .hero {
     min-height: max(760px, 100svh);
-    align-items: end;
-    padding: 100px 18px 60px;
+    height: auto;
+    align-content: start;
+    align-items: start;
+    padding: 125px 18px 40px;
   }
 
   .hero-copy {
-    align-self: end;
-    max-width: 70%;
+    align-self: start;
+    max-width: 92%;
   }
 
   .hero-title {
@@ -159,11 +161,15 @@
   }
 
   .hero-portrait {
-    width: 68%;
-    height: 48%;
-    right: -2%;
-    bottom: 4%;
-    opacity: .78;
+    position: relative;
+    grid-row: 2;
+    justify-self: end;
+    width: min(78vw, 390px);
+    height: min(48svh, 420px);
+    right: auto;
+    bottom: auto;
+    margin-top: 28px;
+    opacity: 1;
   }
 
   /* Section Headings */
