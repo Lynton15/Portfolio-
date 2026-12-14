@@ -4,6 +4,7 @@
 ========================================= */
 
 import { useEffect, useState, useCallback } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,6 +20,7 @@ import Blogs from "./components/Blogs";
 import Skating from "./components/Skating";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import BlogArticle from "./components/BlogArticle";
 
 /* =========================================
    2. GSAP PLUGIN REGISTRATION
@@ -37,6 +39,7 @@ export default function App() {
      STATE MANAGEMENT
   ----------------------------------------- */
 
+  const location = useLocation();
   const [introComplete, setIntroComplete] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -663,6 +666,17 @@ export default function App() {
 
   }, [introComplete]);
 
+  useEffect(() => {
+    if (location.pathname.startsWith("/blogs/")) {
+      setIntroComplete(true);
+    }
+
+    if (location.pathname === "/" && location.hash === "#blog") {
+      requestAnimationFrame(() => {
+        document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+  }, [location]);
 
   /* =========================================
      8. RENDER COMPONENTS
@@ -670,17 +684,16 @@ export default function App() {
 
   return (
     <>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              {!introComplete && (
+                <IntroAnimation onComplete={handleIntroComplete} />
+              )}
 
-      {/* Intro Animation */}
-
-      {!introComplete && (
-        <IntroAnimation onComplete={handleIntroComplete} />
-      )}
-
-
-      {/* Main Portfolio */}
-
-      <main className="site-shell">
+              <main className="site-shell">
 
         {/* Navigation */}
 
@@ -717,11 +730,15 @@ export default function App() {
 
         {/* Footer */}
 
-        <Footer />
-
-      </main>
-
+                <Footer />
+              </main>
+            </>
+          }
+        />
+        <Route path="/blogs/:slug" element={<BlogArticle />} />
+      </Routes>
     </>
+
   );
 
 }

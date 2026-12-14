@@ -35,20 +35,31 @@ export const projects = [
 
 export const articles = [
   {
-    date: "Publication date",
-    title: "Learning by building",
-    description: "Turning a new idea into a small, concrete, working project.",
+    date: "Learning journal",
+    title: "From HTML and CSS to React: My Learning Journey",
+    description: "How I moved from the foundations of the web to building interactive React interfaces.",
+    category: "Frontend development",
+    readTime: "8 min read",
+    subtitle: "Exploring modern frontend development, one concept at a time.",
+    link: "/blogs/react-learning-journey",
   },
   {
     date: "Internship journal",
     title: "Building My First C++ Application: Automating Browser Cache Cleanup",
     description: "What I learned while developing a Chrome cache cleanup application during my internship.",
-    link: "/blogs/building-first-cpp-application.html",
+    category: "C++ & systems",
+    readTime: "9 min read",
+    subtitle: "My internship experience and first practical C++ application assignment.",
+    link: "/blogs/cpp-browser-cache-cleanup",
   },
   {
-    date: "Publication date",
-    title: "A small server",
-    description: "Learning systems one practical layer at a time.",
+    date: "Server journal",
+    title: "Giving an Old Laptop a New Purpose: My Arch Linux Server",
+    description: "Building a remotely accessible personal server and learning Linux system administration.",
+    category: "Linux & infrastructure",
+    readTime: "12 min read",
+    subtitle: "Turning an unused laptop into a remotely accessible personal server.",
+    link: "/blogs/arch-linux-home-server",
   },
 ];
 

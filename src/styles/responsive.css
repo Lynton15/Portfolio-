@@ -266,6 +266,44 @@
     width: 120vw;
     height: 14vh;
   }
+
+  .article-shell {
+    padding: 28px 18px 72px;
+  }
+
+  .article-header {
+    margin-bottom: 36px;
+  }
+
+  .article-back {
+    margin-bottom: 38px;
+  }
+
+  .article-header h1 {
+    font-size: 44px;
+  }
+
+  .article-subtitle {
+    font-size: 17px;
+  }
+
+  .article-body {
+    font-size: 17px;
+  }
+
+  .article-body h2 {
+    margin-top: 40px;
+    font-size: 29px;
+  }
+
+  .code-block pre {
+    padding: 16px;
+    font-size: 13px;
+  }
+
+  .article-pagination {
+    grid-template-columns: 1fr;
+  }
 }
 
 

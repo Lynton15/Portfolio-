@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { articles } from "../data/portfolioData";
 
 export default function Blogs() {
@@ -13,13 +14,14 @@ export default function Blogs() {
             <div className={`blog-cover blog-cover--${index + 1}`}>
               <span>LY / {String(index + 1).padStart(2, "0")}</span>
             </div>
-            <time>{article.date}</time>
+            <time>{article.date} · {article.readTime}</time>
+            {article.category && <p className="blog-category">{article.category}</p>}
             <h3>{article.title}</h3>
             <p>{article.description}</p>
             {article.link ? (
-              <a className="project-link" href={article.link}>
+              <Link className="project-link" to={article.link}>
                 Article to add →
-              </a>
+              </Link>
             ) : (
               <span className="project-link">Article to add →</span>
             )}
