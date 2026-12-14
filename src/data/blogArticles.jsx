@@ -6,6 +6,8 @@ export const blogArticles = [
     readTime: "8 min read",
     title: "From HTML and CSS to React: My Learning Journey",
     subtitle: "Exploring modern frontend development, one concept at a time.",
+    image: "/assets/blogs/react-learning.jpg",
+    imageAlt: "Developer workstation with JavaScript code visible on a monitor",
     sections: [
       { type: "heading", text: "Starting with how the web is structured" },
       { type: "paragraph", text: "My introduction to web development began with HTML and CSS. HTML gave me a way to describe a page's structure, and CSS helped me turn that structure into a visual experience. I learned that even a simple page is composed of deliberate decisions: which content belongs in a heading, how information should be grouped, and how a layout should respond to different screen sizes." },
@@ -43,6 +45,8 @@ export const blogArticles = [
     readTime: "9 min read",
     title: "Building My First C++ Application: Automating Browser Cache Cleanup",
     subtitle: "My internship experience and first practical C++ application assignment.",
+    image: "/assets/blogs/cpp-workstation.jpg",
+    imageAlt: "Professional programming workstation displaying software code",
     sections: [
       { type: "heading", text: "Starting my internship at Medical Billing Wholesale" },
       { type: "paragraph", text: "My internship at Medical Billing Wholesale gave me a different view of technical work. It was not only an opportunity to learn a language; it was an opportunity to consider how a small piece of software could fit into a practical environment. I had to think about why a task existed, what outcome was expected, and what risks should prevent the application from changing the wrong things." },
@@ -76,6 +80,8 @@ export const blogArticles = [
     readTime: "12 min read",
     title: "Giving an Old Laptop a New Purpose: My Arch Linux Server",
     subtitle: "Turning an unused laptop into a remotely accessible personal server.",
+    image: "/assets/blogs/arch-linux-server.jpg",
+    imageAlt: "Acer laptop running Arch Linux and a terminal package update",
     sections: [
       { type: "heading", text: "Giving unused hardware a second purpose" },
       { type: "paragraph", text: "I wanted a personal server without immediately purchasing new hardware. An unused laptop had enough value to become a useful self-hosting and development environment, while also giving me practical experience with Linux, networking, system monitoring, and long-running services." },

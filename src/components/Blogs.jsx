@@ -12,6 +12,9 @@ export default function Blogs() {
         {articles.map((article, index) => (
           <article className="blog-card" key={article.title}>
             <div className={`blog-cover blog-cover--${index + 1}`}>
+              {article.image && (
+                <img src={article.image} alt={article.imageAlt} loading="lazy" />
+              )}
               <span>LY / {String(index + 1).padStart(2, "0")}</span>
             </div>
             <time>{article.date} · {article.readTime}</time>

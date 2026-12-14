@@ -13,7 +13,8 @@ export const projects = [
     description: "A Python blockchain project exploring distributed ledger concepts, blocks, and transaction records.",
     technologies: ["Python"],
     link: "https://github.com/Lynton15/blockchain",
-    image: "/previews/blockchain-preview.png",
+    image: "/assets/projects/blockchain.jpg",
+    imageAlt: "Digital blockchain and cryptocurrency network visualization",
   },
   {
     title: "Trust Firewall",
@@ -21,7 +22,8 @@ export const projects = [
     description: "A trust-based firewall project for evaluating network access and protecting against suspicious activity.",
     technologies: ["Python", "Security"],
     link: "https://github.com/manjushri13/TrustFirewall",
-    image: "/previews/trust-firewall-preview.png",
+    image: "/assets/projects/trust-firewall.jpg",
+    imageAlt: "Cybersecurity network and digital security monitoring visualization",
   },
   {
     title: "Scavenger Hunt",
@@ -29,7 +31,8 @@ export const projects = [
     description: "An HTML mystery experience where players solve clues and crack the code to find the killer.",
     technologies: ["HTML", "CSS", "JavaScript"],
     link: "https://github.com/Lynton15/Scavenger-Hunt",
-    image: "/previews/scavenger-hunt-preview.png",
+    image: "/assets/projects/scavenger-hunt.jpg",
+    imageAlt: "Dark puzzle and mystery themed digital experience",
   },
 ];
 
@@ -42,6 +45,8 @@ export const articles = [
     readTime: "8 min read",
     subtitle: "Exploring modern frontend development, one concept at a time.",
     link: "/blogs/react-learning-journey",
+    image: "/assets/blogs/react-learning.jpg",
+    imageAlt: "Developer workstation with JavaScript code visible on a monitor",
   },
   {
     date: "Internship journal",
@@ -51,6 +56,8 @@ export const articles = [
     readTime: "9 min read",
     subtitle: "My internship experience and first practical C++ application assignment.",
     link: "/blogs/cpp-browser-cache-cleanup",
+    image: "/assets/blogs/cpp-workstation.jpg",
+    imageAlt: "Professional programming workstation displaying software code",
   },
   {
     date: "Server journal",
@@ -60,6 +67,8 @@ export const articles = [
     readTime: "12 min read",
     subtitle: "Turning an unused laptop into a remotely accessible personal server.",
     link: "/blogs/arch-linux-home-server",
+    image: "/assets/blogs/arch-linux-server.jpg",
+    imageAlt: "Acer laptop running Arch Linux and a terminal package update",
   },
 ];
 

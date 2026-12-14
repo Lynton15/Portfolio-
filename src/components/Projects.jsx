@@ -17,7 +17,7 @@ export default function Projects() {
             key={project.title}
           >
             <div className={`project-image project-image--${index + 1}`}>
-              <img src={project.image} alt={`${project.title} preview`} />
+              <img src={project.image} alt={project.imageAlt} loading="lazy" />
               <span>0{index + 1}</span>
             </div>
 

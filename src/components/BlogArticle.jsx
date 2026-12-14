@@ -51,6 +51,11 @@ export default function BlogArticle() {
           <p className="article-subtitle">{article.subtitle}</p>
           <time>{article.date}</time>
         </header>
+        {article.image && (
+          <figure className="article-cover">
+            <img src={article.image} alt={article.imageAlt} />
+          </figure>
+        )}
 
         <div className="article-body">
           {article.sections.map((section, sectionIndex) => {
