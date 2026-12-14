@@ -18,7 +18,7 @@ export default function Blogs() {
             <p>{article.description}</p>
             {article.link ? (
               <a className="project-link" href={article.link}>
-                Read article →
+                Article to add →
               </a>
             ) : (
               <span className="project-link">Article to add →</span>
