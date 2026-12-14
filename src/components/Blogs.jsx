@@ -16,7 +16,13 @@ export default function Blogs() {
             <time>{article.date}</time>
             <h3>{article.title}</h3>
             <p>{article.description}</p>
-            <span className="project-link">Article to add →</span>
+            {article.link ? (
+              <a className="project-link" href={article.link}>
+                Read article →
+              </a>
+            ) : (
+              <span className="project-link">Article to add →</span>
+            )}
           </article>
         ))}
       </div>

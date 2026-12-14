@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A first-person account of developing a C++ application to clean Google Chrome cache data during an internship."
+    />
+    <title>Building My First C++ Application</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171713;
+        --paper: #f3efe6;
+        --gold: #9a7b4a;
+        --muted: #625d52;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+        line-height: 1.78;
+      }
+
+      a { color: inherit; }
+
+      .back {
+        display: inline-block;
+        margin: 32px 0 0;
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      article {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 28px 96px;
+      }
+
+      header {
+        border-bottom: 1px solid rgba(23, 23, 19, 0.16);
+        margin-bottom: 44px;
+        padding-bottom: 36px;
+      }
+
+      .eyebrow {
+        color: var(--gold);
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 680px;
+        margin: 12px 0 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(42px, 8vw, 74px);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .dek {
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      h2 {
+        margin: 46px 0 12px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 34px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+      }
+
+      p { margin: 14px 0; }
+
+      ul {
+        margin: 18px 0;
+        padding-left: 22px;
+      }
+
+      li { margin: 8px 0; }
+
+      .note {
+        border-left: 3px solid var(--gold);
+        margin: 30px 0;
+        padding: 4px 22px;
+        background: rgba(154, 123, 74, 0.08);
+      }
+
+      footer {
+        margin-top: 58px;
+        border-top: 1px solid rgba(23, 23, 19, 0.16);
+        padding-top: 24px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <article>
+      <a class="back" href="/#blog">← Back to portfolio</a>
+      <header>
+        <p class="eyebrow">Internship journal · C++ · System files</p>
+        <h1>Building My First C++ Application: Automating Browser Cache Cleanup</h1>
+        <p class="dek">
+          Developing a Chrome cache cleanup application taught me that a simple
+          deletion task can involve careful file handling, permission awareness,
+          and respect for data that belongs to a user.
+        </p>
+      </header>
+
+      <main>
+        <h2>Starting an internship in a different kind of technical environment</h2>
+        <p>
+          My internship at Medical Billing Wholesale was my first experience
+          seeing how technical work can support a structured business
+          environment. The work was not limited to a theoretical programming
+          exercise; software had to be considered in the context of everyday
+          systems, employee activity, and real responsibilities.
+        </p>
+        <p>
+          One of the most useful parts of that experience was learning to treat
+          every task as a practical problem rather than a line of code. Before
+          I started writing, I had to understand why the task existed, what the
+          expected result was, and what risks needed to be avoided.
+        </p>
+
+        <h2>Receiving the C++ application development task</h2>
+        <p>
+          I was assigned a C++ project to develop an application that could
+          delete unnecessary cache data, with Google Chrome specifically in
+          mind. It was one thing to understand the broad goal, but it was
+          another to translate that goal into a clear application workflow.
+        </p>
+        <p>
+          For me, this was meaningful because C++ was no longer only a language
+          I had studied. It became a tool for interacting with files and
+          directories on a computer. The project gave me an opportunity to
+          think about application behavior, system boundaries, and the
+          difference between an accidental shortcut and a responsible solution.
+        </p>
+
+        <h2>What browser cache is</h2>
+        <p>
+          A browser cache is temporary data that Chrome stores to help make
+          repeated browsing faster. When pages or resources are viewed again,
+          the browser may reuse stored information instead of downloading the
+          same content from the beginning. This can improve loading times and
+          reduce repeated network activity.
+        </p>
+        <p>
+          The cache does not have to grow forever. Browsers create and replace
+          entries as they are used, and data may remain after it is no longer
+          useful. Inactive files can accumulate when a computer is used over
+          long periods or when cache entries are no longer needed for the
+          browser's current workload.
+        </p>
+        <p>
+          That accumulation is why I began to understand cache cleanup as
+          housekeeping rather than a shortcut for solving every browser problem.
+          Cached files are meant to be temporary, but deleting a browser's data
+          without care can still create problems.
+        </p>
+
+        <h2>Planning the application</h2>
+        <p>
+          My first planning concern was to define the purpose narrowly. The
+          application needed to focus on unnecessary Chrome cache data; it
+          should not be presented as a general cleaner for browser history,
+          passwords, bookmarks, downloads, or personal account information.
+        </p>
+        <p>
+          I broke the intended workflow into simple stages:
+        </p>
+        <ul>
+          <li>Identify the relevant Chrome cache location.</li>
+          <li>Inspect the contents of that location rather than assume every file is safe.</li>
+          <li>Remove only the cache data intended to be cleared.</li>
+          <li>Report or handle errors instead of silently continuing.</li>
+          <li>Protect active browser processes and important user data.</li>
+        </ul>
+        <p>
+          At this stage, I learned that the most important application
+          requirement was not speed. It was correctness. A cleanup tool should
+          make its target predictable and avoid claiming to clean areas that it
+          has not been designed to handle.
+        </p>
+
+        <h2>How C++ fits into file and directory operations</h2>
+        <p>
+          C++ can be used to inspect directories, test whether paths exist,
+          iterate through entries, and perform file operations. At a beginner
+          level, the process is easier to explain if it is divided into small
+          decisions: what location am I working with, what type of entry is
+          here, and is this operation safe to perform?
+        </p>
+        <p>
+          Working with a file system is different from working only with
+          variables in memory. A file is persistent, may belong to another
+          process, and can be locked or restricted. A directory can contain
+          nested entries, and a path that looks harmless as text can have
+          unexpected results if it is combined incorrectly.
+        </p>
+        <p>
+          I did not treat the application as a collection of destructive
+          commands. I approached each operation as a step that needed validation:
+          confirm the target, confirm the requested operation, and handle a
+          failure without assuming that the rest of the task succeeded.
+        </p>
+
+        <h2>Safe paths and permissions</h2>
+        <p>
+          A file path is more than a display string. It identifies a location
+          in the system, and a cleanup application should never build or trust
+          a path carelessly. Relative paths can resolve from an unexpected
+          working directory, while special characters or poorly combined path
+          components can make a target ambiguous.
+        </p>
+        <p>
+          Permissions are another important consideration. A file may exist,
+          but the current user may not have permission to read or delete it.
+          Windows may also restrict access for system reasons. A professional
+          application should not respond to that situation by guessing or
+          attempting a more aggressive action; it should stop, record the
+          failure clearly, and leave the user in control.
+        </p>
+        <div class="note">
+          <p>
+            The application must protect user data. It should avoid deleting
+            unrelated profiles, bookmarks, browser history, passwords, and any
+            file that is still being used. It should never make cache cleanup
+            sound broader or more destructive than it really is.
+          </p>
+        </div>
+
+        <h2>The challenge of deciding what to delete</h2>
+        <p>
+          The hardest part was not opening a directory or calling a deletion
+          operation. The difficult part was defining which data was genuinely
+          safe to clear. Cache entries are not all identical, and Chrome may
+          keep data for reasons that are not obvious just by looking at a
+          directory name.
+        </p>
+        <p>
+          Another challenge was active use. Chrome can read or write files while
+          the application is running. A file that appears removable in a file
+          list may still be in use by a running browser process. Attempting to
+          remove it at that moment can fail and, in a poorly designed tool,
+          could place pressure on the browser or leave the cache in an
+          inconsistent state.
+        </p>
+        <p>
+          These concerns reinforced an important rule for me: a cleanup tool
+          should prefer safety over maximum deletion. Clearing the largest
+          possible amount is not inherently successful. A successful result is
+          one that clears the intended cache data without touching protected or
+          active content.
+        </p>
+
+        <h2>Testing and verification</h2>
+        <p>
+          I approached testing as a way to verify behavior, not as a final
+          formality. The first questions were about boundaries: could the
+          application find the intended location, did it distinguish the
+          expected entries from unrelated content, and did it react correctly
+          when an operation could not be completed?
+        </p>
+        <p>
+          Testing also needed normal and failure cases. A normal case showed
+          whether the workflow could locate and clear cache data. Failure cases
+          were equally important: missing paths, restricted permissions, active
+          files, and unexpected directory contents were all opportunities to
+          confirm that the application remained predictable.
+        </p>
+        <p>
+          I also treated verification as a separate step from implementation.
+          The fact that a command returned no visible error was not enough.
+          The relevant target had to be inspected before and after the operation,
+          and unrelated files had to remain untouched. That process made me
+          think in terms of observable outcomes rather than code that merely
+          appeared to run.
+        </p>
+
+        <h2>What I learned</h2>
+        <p>
+          C++ gave me a new appreciation for explicitness. Paths, states,
+          permissions, and file operations need to be considered directly.
+          Unlike a purely in-memory exercise, a system utility can affect
+          persistent information and can receive errors that are influenced
+          by the operating system and the current environment.
+        </p>
+        <p>
+          I also learned that file handling is a form of responsibility.
+          Deletion is rarely a neutral operation. Before implementing it, I
+          needed to know exactly what the application was targeting and how it
+          would react if the target changed or became unavailable.
+        </p>
+        <p>
+          Most importantly, the project improved the way I solve problems. I
+          broke the task into small pieces: understand the concept,
+          define the boundary, identify likely risks, implement a controlled
+          workflow, test the behavior, and review the outcome. That approach
+          was useful beyond C++. It is how I now think about software in
+          practical situations.
+        </p>
+        <p>
+          Building my first C++ application in an internship made the learning
+          real. The result was not simply a program that interacted with a
+          directory; it was practice in understanding user data, system
+          behavior, and the difference between automation and careless deletion.
+        </p>
+      </main>
+
+      <footer>
+        Written as an internship journal by Lynton.
+      </footer>
+    </article>
+  </body>
+</html>

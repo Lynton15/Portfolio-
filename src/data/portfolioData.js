@@ -40,9 +40,10 @@ export const articles = [
     description: "Turning a new idea into a small, concrete, working project.",
   },
   {
-    date: "Publication date",
-    title: "Working with APIs",
-    description: "Notes on making data-driven interfaces understandable and dependable.",
+    date: "Internship journal",
+    title: "Building My First C++ Application: Automating Browser Cache Cleanup",
+    description: "What I learned while developing a Chrome cache cleanup application during my internship.",
+    link: "/blogs/building-first-cpp-application.html",
   },
   {
     date: "Publication date",
